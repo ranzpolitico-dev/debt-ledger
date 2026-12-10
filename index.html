@@ -132,17 +132,21 @@ body.dash-mode .ledger-view{display:none}
 /* Supabase Login Overlay & Sync Status Controls */
 .auth-screen{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
 .auth-screen[hidden]{display:none!important}
-.auth-card{width:100%;max-width:410px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--g);border-radius:10px;padding:22px 22px 18px;box-shadow:0 12px 30px rgba(0,0,0,.09)}
+.auth-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--g);border-radius:10px;padding:22px 22px 18px;box-shadow:0 12px 30px rgba(0,0,0,.09)}
 .auth-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .auth-badge{font-size:.75rem;font-weight:800;letter-spacing:.4px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--g);border:1px solid var(--line)}
 .auth-card h1{margin:0 0 4px;font-size:1.12rem;font-weight:800;line-height:1.25;text-transform:uppercase}
-.auth-card p{margin:0 0 16px;font-size:.9rem;color:var(--mute);font-weight:600}
-.auth-field{margin-bottom:12px}
+.auth-card p{margin:0 0 12px;font-size:.9rem;color:var(--mute);font-weight:600}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;background:var(--soft);padding:4px;border-radius:8px;border:1px solid var(--line)}
+.auth-tab{border:0;background:transparent;padding:7px 10px;border-radius:6px;font-size:.88rem;font-weight:800;color:var(--mute)}
+.auth-tab.active{background:var(--card);color:var(--g);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.auth-field{margin-bottom:11px}
 .auth-pass-wrap{position:relative;display:flex;align-items:center}
 .auth-pass-wrap input{padding-right:64px}
 .auth-toggle{position:absolute;right:6px;padding:4px 8px;font-size:.78rem;border-radius:4px;background:var(--soft);border:1px solid var(--line)}
 .auth-submit{width:100%;padding:10px 14px;font-size:1rem;margin-top:4px}
-.auth-err{margin-top:10px;font-size:.86rem;font-weight:700;color:var(--red);min-height:1.2em}
+.auth-err{margin-top:10px;font-size:.85rem;font-weight:700;color:var(--red);min-height:1.2em}
+.auth-ok{color:var(--g)!important}
 .auth-foot{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--mute);font-weight:600}
 
 .sync-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -242,12 +246,20 @@ td.t{padding-right:3pt;font-size:7.6pt;font-weight:700;color:#000!important}
 <div class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div class="auth-brand">
-      <span class="auth-badge">CLOUD LEDGER</span>
+      <span class="auth-badge">SHARED CLOUD LEDGER</span>
       <span class="auth-badge">ranz.dev</span>
     </div>
     <h1>LEONY AND JOEL VEGETABLE AD GROCERY STORE</h1>
-    <p>Baguio Debt Ledger &mdash; Sign in to sync records</p>
+    <p id="authSub">Sign in to access and sync the shared store ledger</p>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab active" id="tabSignIn" role="tab" aria-selected="true">Sign In</button>
+      <button type="button" class="auth-tab" id="tabSignUp" role="tab" aria-selected="false">Create Account</button>
+    </div>
     <form id="authForm">
+      <div class="auth-field" id="signupNameWrap" hidden>
+        <label for="authName">Full Name / Staff Name</label>
+        <input id="authName" type="text" autocomplete="name" placeholder="e.g. Leony / Joel / Cashier">
+      </div>
       <div class="auth-field">
         <label for="authEmail">Email</label>
         <input id="authEmail" type="email" autocomplete="username" required placeholder="you@example.com">
@@ -255,15 +267,19 @@ td.t{padding-right:3pt;font-size:7.6pt;font-weight:700;color:#000!important}
       <div class="auth-field">
         <label for="authPass">Password</label>
         <div class="auth-pass-wrap">
-          <input id="authPass" type="password" autocomplete="current-password" required placeholder="Enter password">
+          <input id="authPass" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimum 6 characters">
           <button type="button" class="auth-toggle" id="togglePass">Show</button>
         </div>
+      </div>
+      <div class="auth-field" id="signupInviteWrap" hidden>
+        <label for="authInvite">Store Invite Code</label>
+        <input id="authInvite" type="password" autocomplete="off" placeholder="Enter store invite code">
       </div>
       <button type="submit" class="pri auth-submit" id="authSubmit">Sign In</button>
       <div class="auth-err" id="authErr" role="alert"></div>
     </form>
     <div class="auth-foot">
-      <span>Protected Cloud Ledger</span>
+      <span>Authorized Staff &amp; Family Only</span>
       <button type="button" id="authThemeBtn" style="padding:4px 9px;font-size:.78rem"></button>
     </div>
   </div>
@@ -324,8 +340,11 @@ td.t{padding-right:3pt;font-size:7.6pt;font-weight:700;color:#000!important}
 
 var SUPABASE_URL="https://xbdpazfrsekefwxuhjgx.supabase.co",
     SUPABASE_KEY="sb_publishable_ZavmStzxFVrF4E-PXvsx7A_00OBevaf",
+    STORE_ID="leony-joel-main",
+    STORE_INVITE_CODE="LEONYJOEL2026",
     sbClient=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null,
     currentUser=null,
+    authMode="signin",
     syncTimer=null,
     isSyncing=false,
     hasPendingSync=false;
@@ -434,11 +453,12 @@ async function pushCloud(){
   hasPendingSync=false;
   setSyncState("busy","Syncing...");
   try{
-    var res=await sbClient.from("ledger_store").upsert({
-      user_id:currentUser.id,
+    var res=await sbClient.from("shared_ledgers").upsert({
+      store_id:STORE_ID,
       data:db,
+      updated_by:currentUser.email||currentUser.id,
       updated_at:new Date().toISOString()
-    },{onConflict:"user_id"});
+    },{onConflict:"store_id"});
     if(res.error)throw res.error;
     setSyncState("ok","Synced");
   }catch(err){
@@ -447,6 +467,56 @@ async function pushCloud(){
     isSyncing=false;
     if(hasPendingSync)pushCloud();
   }
+}
+
+function save(immediate){
+  saveLocal();
+  if(!currentUser)return;
+  setSyncState("busy","Syncing...");
+  clearTimeout(syncTimer);
+  if(immediate){
+    pushCloud();
+  }else{
+    syncTimer=setTimeout(pushCloud,800);
+  }
+}
+
+async function loadCloudLedger(user){
+  currentUser=user;
+  var displayName=(user.user_metadata&&user.user_metadata.full_name)?user.user_metadata.full_name:(user.email||"");
+  $("userEmail").textContent=displayName;
+  $("authScreen").hidden=true;
+  $("main").hidden=false;
+  setSyncState("busy","Loading shared ledger...");
+  try{
+    var res=await sbClient.from("shared_ledgers").select("data, updated_at, updated_by").eq("store_id",STORE_ID).maybeSingle();
+    if(res.error)throw res.error;
+    if(res.data&&res.data.data&&res.data.data.days){
+      db=res.data.data;
+      if(!db.bal||typeof db.bal!=="object")db.bal=JSON.parse(JSON.stringify(SEED.bal));
+      if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED.names));
+      saveLocal();
+      setSyncState("ok","Synced");
+    }else{
+      if(!db||!db.days)db=JSON.parse(JSON.stringify(SEED));
+      saveLocal();
+      await pushCloud();
+    }
+  }catch(err){
+    setSyncState("err","Offline / Local");
+    note("Loaded local cache");
+  }
+  render();
+}
+
+function showLoginScreen(){
+  currentUser=null;
+  clearTimeout(syncTimer);
+  $("main").hidden=true;
+  $("authScreen").hidden=false;
+  $("authErr").textContent="";
+  $("authErr").classList.remove("auth-ok");
+}
 }
 
 function save(immediate){
@@ -1115,6 +1185,29 @@ $("togglePass").addEventListener("click",function(){
   $("togglePass").textContent=show?"Hide":"Show";
 });
 
+function setAuthMode(mode){
+  authMode=mode;
+  var isSignUp=mode==="signup";
+  $("tabSignIn").classList.toggle("active",!isSignUp);
+  $("tabSignUp").classList.toggle("active",isSignUp);
+  $("tabSignIn").setAttribute("aria-selected",String(!isSignUp));
+  $("tabSignUp").setAttribute("aria-selected",String(isSignUp));
+  $("signupNameWrap").hidden=!isSignUp;
+  $("signupInviteWrap").hidden=!isSignUp;
+  $("authName").required=isSignUp;
+  $("authInvite").required=isSignUp;
+  $("authPass").autocomplete=isSignUp?"new-password":"current-password";
+  $("authSub").textContent=isSignUp
+    ?"Create a staff account using the store invite code"
+    :"Sign in to access and sync the shared store ledger";
+  $("authSubmit").textContent=isSignUp?"Create Account":"Sign In";
+  $("authErr").textContent="";
+  $("authErr").classList.remove("auth-ok");
+}
+
+$("tabSignIn").addEventListener("click",function(){setAuthMode("signin")});
+$("tabSignUp").addEventListener("click",function(){setAuthMode("signup")});
+
 $("authForm").addEventListener("submit",async function(e){
   e.preventDefault();
   if(!sbClient){
@@ -1124,18 +1217,52 @@ $("authForm").addEventListener("submit",async function(e){
   var email=$("authEmail").value.trim();
   var password=$("authPass").value;
   var btn=$("authSubmit");
-  $("authErr").textContent="";
+  var errBox=$("authErr");
+  errBox.textContent="";
+  errBox.classList.remove("auth-ok");
+
+  if(authMode==="signup"){
+    var staffName=$("authName").value.trim();
+    var invite=$("authInvite").value.trim();
+    if(!staffName){
+      errBox.textContent="Please enter your full name or staff name.";
+      return;
+    }
+    if(invite!==STORE_INVITE_CODE){
+      errBox.textContent="Invalid Store Invite Code. Ask the store owner for the code.";
+      return;
+    }
+  }
+
   btn.disabled=true;
-  btn.textContent="Signing in...";
+  btn.textContent=authMode==="signup"?"Creating account...":"Signing in...";
   try{
-    var res=await sbClient.auth.signInWithPassword({email:email,password:password});
-    if(res.error)throw res.error;
-    $("authPass").value="";
+    if(authMode==="signup"){
+      var signUpRes=await sbClient.auth.signUp({
+        email:email,
+        password:password,
+        options:{data:{full_name:$("authName").value.trim()}}
+      });
+      if(signUpRes.error)throw signUpRes.error;
+      $("authPass").value="";
+      $("authInvite").value="";
+      if(signUpRes.data&&signUpRes.data.session&&signUpRes.data.session.user){
+        await loadCloudLedger(signUpRes.data.session.user);
+      }else{
+        errBox.classList.add("auth-ok");
+        errBox.textContent="Account created! Check your email to confirm, or sign in now.";
+        setAuthMode("signin");
+      }
+    }else{
+      var res=await sbClient.auth.signInWithPassword({email:email,password:password});
+      if(res.error)throw res.error;
+      $("authPass").value="";
+    }
   }catch(err){
-    $("authErr").textContent=(err&&err.message)?err.message:"Invalid email or password.";
+    errBox.textContent=(err&&err.message)?err.message:"Authentication failed. Please try again.";
   }finally{
     btn.disabled=false;
-    btn.textContent="Sign In";
+    btn.textContent=authMode==="signup"?"Create Account":"Sign In";
   }
 });
 
