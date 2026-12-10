@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baguio Debt Ledger</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Baguio Debt Ledger — LEONY AND JOEL VEGETABLE AD GROCERY STORE</title>
 <style>
 :root{--bg:#f4f7f5;--card:#fff;--ink:#14231c;--mute:#566960;--line:#d5e0da;--soft:#eaf2ee;--g:#1f6f4a;--red:#b42318;--acc:#1f6f4a;--tint:#eaf2ee}
 :root[data-theme=dark]{--bg:#0f1713;--card:#17221d;--ink:#e7f0eb;--mute:#98aba1;--line:#2a3a32;--soft:#1f2e27;--g:#46b882;--red:#f97066;--tint:#1f2e27}
@@ -21,74 +21,77 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p-terry,:root:not([data-theme=light]) .p-dayong,:root:not([data-theme=light]) .p-mhar,:root:not([data-theme=light]) .p-rhea,:root:not([data-theme=light]) .p-ellaine,:root:not([data-theme=light]) .p-judy,:root:not([data-theme=light]) .p-pataray{--tint:#1f2e27}}
 
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:12px}
-main{max-width:1400px;margin:0 auto}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
-.grow{flex:1;min-width:250px}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:12px}
+main{width:100%;max-width:100%;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px;width:100%}
+.grow{flex:1;min-width:240px}
 .hdr-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 label{display:block;font-size:.82rem;font-weight:700;color:var(--mute);margin-bottom:2px}
 input,button,select{font:inherit;color:inherit}
 input,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
 input:focus,select:focus{outline:2px solid var(--g);border-color:transparent}
-#store{font-size:1.3rem;font-weight:800;letter-spacing:.2px;text-transform:uppercase}
-.date{display:flex;gap:5px;align-items:center}
-.date input{width:165px;font-weight:700}
-button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 13px;font-weight:700;cursor:pointer;white-space:nowrap}
+#store{font-size:1.25rem;font-weight:800;letter-spacing:.2px;text-transform:uppercase}
+.date{display:flex;gap:5px;align-items:end;flex-wrap:wrap}
+.date input{width:160px;font-weight:700}
+button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-weight:700;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 button:hover{border-color:var(--g)}
 button:disabled{opacity:.6;cursor:not-allowed}
-.pri{background:var(--g);color:var(--bg);border-color:var(--g)}
+.pri{background:var(--g);color:#fff;border-color:var(--g)}
 
 /* Symmetrical 4-column Summary Strip */
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;width:100%}
 @media(max-width:900px){.strip{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:500px){.strip{grid-template-columns:1fr}}
 .strip div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc,var(--g));border-radius:6px;padding:8px 11px;display:flex;flex-direction:column;justify-content:space-between}
-.strip b{display:block;font-variant-numeric:tabular-nums;color:var(--red);font-size:1.18rem;margin-top:2px}
+.strip b{display:block;font-variant-numeric:tabular-nums;color:var(--red);font-size:1.15rem;margin-top:2px}
 .strip .tot-box{background:var(--soft);border-color:var(--g);border-left-width:5px}
 .strip .tot-box b{color:var(--ink)}
-.strip .all{background:var(--g);color:var(--bg);border-color:var(--g);border-left-width:5px}
-.strip .all b{color:inherit;font-size:1.32rem}
+.strip .all{background:var(--g);color:#fff;border-color:var(--g);border-left-width:5px}
+.strip .all b{color:inherit;font-size:1.3rem}
 
 /* Purchaser Ledger Cards Grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:12px;align-items:stretch}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc,var(--g));border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.card h2{margin:0;padding:8px 10px;background:var(--tint);border-bottom:1px solid var(--line);font-size:1.15rem;display:flex;align-items:center;gap:6px}
-.card h2 input{font:inherit;font-weight:800;padding:2px 6px;color:var(--ink);background:transparent;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-items:stretch;width:100%}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc,var(--g));border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card h2{margin:0;padding:8px 10px;background:var(--tint);border-bottom:1px solid var(--line);font-size:1.1rem;display:flex;align-items:center;gap:6px}
+.card h2 input{font:inherit;font-weight:800;padding:2px 6px;color:var(--ink);background:transparent;border-color:transparent;min-width:0}
 .card h2 input:focus{background:var(--card)}
-.card h2 button{padding:3px 9px;font-size:.82rem}
+.card h2 button{padding:4px 9px;font-size:.82rem}
 
 table{width:100%;border-collapse:collapse;table-layout:fixed}
-th{font-size:.86rem;color:var(--mute);text-align:left;padding:5px 4px;font-weight:700;background:rgba(0,0,0,.02)}
+th{font-size:.84rem;color:var(--mute);text-align:left;padding:5px 4px;font-weight:700;background:rgba(0,0,0,.02)}
 td{padding:1px 2px;border-top:1px solid var(--line)}
 .n{text-align:right}
-td.t{padding-right:8px;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-td:nth-child(1),th:nth-child(1){width:38%}
+td.t{padding-right:6px;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;font-size:.9rem}
+td:nth-child(1),th:nth-child(1){width:37%}
 td:nth-child(2),th:nth-child(2){width:17%}
 td:nth-child(3),th:nth-child(3){width:17%}
 td:nth-child(4),th:nth-child(4){width:22%}
-td:nth-child(5),th:nth-child(5){width:6%}
+td:nth-child(5),th:nth-child(5){width:7%}
 
 /* Screen item input font size */
-table input{border:0;border-radius:0;padding:4px 5px;background:transparent;font-size:.96rem}
+table input{border:0;border-radius:0;padding:5px 4px;background:transparent;font-size:.94rem}
 table input:focus{background:var(--soft);outline:none}
-.x{border:0;background:transparent;color:var(--mute);padding:2px 5px;font-weight:700}
+.x{border:0;background:transparent;color:var(--mute);padding:3px 5px;font-weight:700}
 .x:hover{color:var(--red)}
 
-/* Card Footer Totals */
+/* Card Footer Totals & Notes */
 .sum{border-top:2px solid var(--acc,var(--ink));padding:6px 10px 8px;margin-top:auto;background:rgba(0,0,0,.015)}
 .sum div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 0;font-variant-numeric:tabular-nums}
 .sum .prev-wrap{display:flex;align-items:center;gap:4px}
-.sum input{width:120px;text-align:right;border-color:var(--line);padding:4px 7px;font-variant-numeric:tabular-nums;font-weight:600}
+.sum input{width:122px;text-align:right;border-color:var(--line);padding:4px 7px;font-variant-numeric:tabular-nums;font-weight:600}
+.sum input.note-inp{width:165px;text-align:left;font-weight:500;font-size:.88rem}
 .sum input.auto{color:var(--mute);font-weight:500}
 .rst{padding:3px 7px;font-size:.82rem;line-height:1.1;border-radius:4px;color:var(--g);border-color:var(--line)}
 .rst:hover{background:var(--soft)}
-.sum .fin{border-top:1px dashed var(--line);margin-top:4px;padding-top:5px;font-weight:800;font-size:1.15rem}
+.sum .fin{border-top:1px dashed var(--line);margin-top:4px;padding-top:5px;font-weight:800;font-size:1.12rem}
 .sum .fin b{color:var(--red)}
 
 /* Bottom Vegetable Summary & Action Bar */
 .q{margin-top:16px}
-.q h2{font-size:1.15rem;margin:0 0 8px}
-#qty{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-variant-numeric:tabular-nums;font-size:1.05rem}
+.q h2{font-size:1.12rem;margin:0 0 8px}
+#qty{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-variant-numeric:tabular-nums;font-size:1.02rem}
 #qty div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:3px 0}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
 #msg{font-size:.9rem;color:var(--g);font-weight:700;margin-left:auto}
@@ -99,10 +102,10 @@ body.dash-mode .dash{display:block}
 body.dash-mode .ledger-view{display:none}
 .dash-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc,var(--g));border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .dash-title{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.dash-title h2{margin:0;font-size:1.25rem;font-weight:800;color:var(--acc,var(--ink))}
+.dash-title h2{margin:0;font-size:1.22rem;font-weight:800;color:var(--acc,var(--ink))}
 .dash-sub{font-size:.88rem;color:var(--mute);font-weight:600}
 .dash-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.dash-pick select{width:auto;min-width:190px;font-weight:700}
+.dash-pick select{width:auto;min-width:185px;font-weight:700}
 .dash-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .dash-tab.active{background:var(--acc,var(--g));color:#fff;border-color:var(--acc,var(--g))}
 
@@ -112,7 +115,7 @@ body.dash-mode .ledger-view{display:none}
 @media(max-width:500px){.dash-kpis{grid-template-columns:1fr}}
 .kpi{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc,var(--g));border-radius:6px;padding:9px 12px}
 .kpi span{display:block;font-size:.82rem;font-weight:700;color:var(--mute)}
-.kpi b{display:block;font-size:1.18rem;font-variant-numeric:tabular-nums;margin-top:2px;color:var(--ink)}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums;margin-top:2px;color:var(--ink)}
 .kpi.debt b{color:var(--red)}
 .kpi.hi{background:var(--tint);border-color:var(--acc,var(--g))}
 
@@ -130,22 +133,22 @@ body.dash-mode .ledger-view{display:none}
 .date-link:hover{color:var(--ink)}
 
 /* Supabase Login Overlay & Sync Status Controls */
-.auth-screen{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.auth-screen{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .auth-screen[hidden]{display:none!important}
-.auth-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--g);border-radius:10px;padding:22px 22px 18px;box-shadow:0 12px 30px rgba(0,0,0,.09)}
+.auth-card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--g);border-radius:10px;padding:22px 22px 18px;box-shadow:0 12px 30px rgba(0,0,0,.09)}
 .auth-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .auth-badge{font-size:.75rem;font-weight:800;letter-spacing:.4px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--g);border:1px solid var(--line)}
 .auth-card h1{margin:0 0 4px;font-size:1.12rem;font-weight:800;line-height:1.25;text-transform:uppercase}
 .auth-card p{margin:0 0 12px;font-size:.9rem;color:var(--mute);font-weight:600}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;background:var(--soft);padding:4px;border-radius:8px;border:1px solid var(--line)}
-.auth-tab{border:0;background:transparent;padding:7px 10px;border-radius:6px;font-size:.88rem;font-weight:800;color:var(--mute)}
+.auth-tab{border:0;background:transparent;padding:8px 10px;border-radius:6px;font-size:.88rem;font-weight:800;color:var(--mute)}
 .auth-tab.active{background:var(--card);color:var(--g);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .auth-field{margin-bottom:11px}
 .auth-pass-wrap{position:relative;display:flex;align-items:center}
 .auth-pass-wrap input{padding-right:64px}
 .auth-toggle{position:absolute;right:6px;padding:4px 8px;font-size:.78rem;border-radius:4px;background:var(--soft);border:1px solid var(--line)}
 .auth-submit{width:100%;padding:10px 14px;font-size:1rem;margin-top:4px}
-.auth-err{margin-top:10px;font-size:.85rem;font-weight:700;color:var(--red);min-height:1.2em}
+.auth-err{margin-top:10px;font-size:.86rem;font-weight:700;color:var(--red);min-height:1.25em;line-height:1.35}
 .auth-ok{color:var(--g)!important}
 .auth-foot{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--mute);font-weight:600}
 
@@ -162,9 +165,9 @@ body.dash-mode .ledger-view{display:none}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html:root[data-theme],html:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#111;--line:#333;--soft:#eef5f1;--g:#164e34;--red:#991b1b}
 body{background:#fff;color:#000;padding:0;font:600 8.8pt/1.15 Arial,Helvetica,sans-serif}
-.bar,#msg,button,.rst,#prev,#next,#theme,#dashBtn,.auth-screen,.sync-bar,.site-foot,th:last-child,td:last-child{display:none!important}
+.bar,#msg,button,.rst,#prev,#next,#carryBtn,#theme,#dashBtn,.auth-screen,.sync-bar,.site-foot,.note-row,th:last-child,td:last-child{display:none!important}
 
-/* Date-by-Date Ledger History Print Layout (8.5in x 13in Portrait, 1-line rows, single total line, no item lines) */
+/* Date-by-Date Ledger History Print Layout (8.5in x 13in Portrait) */
 body.dash-mode.print-history-mode .ledger-view{display:none!important}
 body.dash-mode.print-history-mode .dash{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;overflow:visible!important}
 body.dash-mode.print-history-mode .dash-tabs,
@@ -240,7 +243,14 @@ td.t{padding-right:3pt;font-size:7.6pt;font-weight:700;color:#000!important}
 #qty{grid-template-columns:repeat(4,1fr);gap:0 8pt;padding:2.5pt 5pt;font-size:8.2pt;font-weight:700;border:.8pt solid #164e34!important;border-radius:3pt;background:#f8faf9!important;color:#000!important}
 #qty div{padding:1pt 0;border-bottom:.4pt dashed #999}
 </style>
+
+<!-- Primary & Fallback Supabase JS v2 CDN Loader -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+if(!window.supabase){
+  document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>');
+}
+</script>
 </head>
 <body>
 <div class="auth-screen" id="authScreen">
@@ -273,7 +283,7 @@ td.t{padding-right:3pt;font-size:7.6pt;font-weight:700;color:#000!important}
       </div>
       <div class="auth-field" id="signupInviteWrap" hidden>
         <label for="authInvite">Store Invite Code</label>
-        <input id="authInvite" type="password" autocomplete="off" placeholder="Enter store invite code">
+        <input id="authInvite" type="LEONYSTORE" autocomplete="off" placeholder="Enter store invite code">
       </div>
       <button type="submit" class="pri auth-submit" id="authSubmit">Sign In</button>
       <div class="auth-err" id="authErr" role="alert"></div>
@@ -288,7 +298,7 @@ td.t{padding-right:3pt;font-size:7.6pt;font-weight:700;color:#000!important}
 <main id="main" hidden>
   <header>
     <div class="grow">
-      <label for="store">Store name</label>
+      <label for="store">Store name — Baguio Debt Ledger</label>
       <input id="store" value="LEONY AND JOEL VEGETABLE AD GROCERY STORE">
     </div>
     <div class="date ledger-view">
@@ -298,11 +308,12 @@ td.t{padding-right:3pt;font-size:7.6pt;font-weight:700;color:#000!important}
         <input id="date" type="date">
       </div>
       <button id="next" type="button" title="Next day">&#8250;</button>
+      <button id="carryBtn" type="button" title="Sync previous day ending balances into today's Previous Balance">Copy Prev Balances</button>
     </div>
     <div class="hdr-actions">
       <div class="sync-bar">
-        <span class="sync-pill" id="syncStatus">Connecting...</span>
-        <button id="syncNowBtn" type="button" title="Sync now">Sync</button>
+        <span class="sync-pill" id="syncStatus">Ready</span>
+        <button id="syncNowBtn" type="button" title="Sync now with cloud">Sync Now</button>
         <span class="user-tag" id="userEmail"></span>
         <button id="signOutBtn" type="button">Sign Out</button>
       </div>
@@ -342,7 +353,7 @@ var SUPABASE_URL="https://xbdpazfrsekefwxuhjgx.supabase.co",
     SUPABASE_KEY="sb_publishable_ZavmStzxFVrF4E-PXvsx7A_00OBevaf",
     STORE_ID="leony-joel-main",
     STORE_INVITE_CODE="LEONYJOEL2026",
-    sbClient=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null,
+    sbClient=null,
     currentUser=null,
     authMode="signin",
     syncTimer=null,
@@ -367,13 +378,13 @@ var KEY="baguio_debt_ledger_v1",
       days:{
         "2026-12-07":{
           p:{
-            terry:{items:[["Petchay",86,32],["Sayote",135,34],["Broccoli",110,90],["Potato",274,38],["Celery",54,75],["Baguio beans",90,85],["Sweet peas",53,75],["Carrot",119,45]],less:60000,adv:0},
-            dayong:{items:[["Petchay",187,32],["Sayote",135,32],["Broccoli",90,90],["Potato",376,38],["Celery",27,75],["Baguio beans",135,85],["Sweet peas",50,75],["Carrot",149,45]],less:30000,adv:0},
-            mhar:{items:[["Petchay",103,32],["Sayote",135,32],["Broccoli",88,90],["Potato",309,38],["Celery",64,75],["Baguio beans",115,85],["Sweet peas",57,75],["Carrot",238,45]],less:30000,adv:0},
-            rhea:{items:[["Petchay",76,32],["Sayote",135,32],["Broccoli",61,90],["Potato",302,38],["Celery",27,75],["Baguio beans",135,85],["Sweet peas",57,75],["Carrot",237,45]],less:50000,adv:0},
-            ellaine:{items:[["Petchay",79,32],["Sayote",81,32],["Broccoli",68,90],["Potato",247,38],["Celery",16,75],["Baguio beans",80,85],["Sweet peas",27,75],["Carrot",68,45]],less:40000,adv:0},
-            judy:{items:[["Cauliflower",172,150]],less:0,adv:0},
-            pataray:{items:[["Cauliflower",420,150]],less:0,adv:0}
+            terry:{items:[["Petchay",86,32],["Sayote",135,34],["Broccoli",110,90],["Potato",274,38],["Celery",54,75],["Baguio beans",90,85],["Sweet peas",53,75],["Carrot",119,45]],less:60000,adv:0,note:""},
+            dayong:{items:[["Petchay",187,32],["Sayote",135,32],["Broccoli",90,90],["Potato",376,38],["Celery",27,75],["Baguio beans",135,85],["Sweet peas",50,75],["Carrot",149,45]],less:30000,adv:0,note:""},
+            mhar:{items:[["Petchay",103,32],["Sayote",135,32],["Broccoli",88,90],["Potato",309,38],["Celery",64,75],["Baguio beans",115,85],["Sweet peas",57,75],["Carrot",238,45]],less:30000,adv:0,note:""},
+            rhea:{items:[["Petchay",76,32],["Sayote",135,32],["Broccoli",61,90],["Potato",302,38],["Celery",27,75],["Baguio beans",135,85],["Sweet peas",57,75],["Carrot",237,45]],less:50000,adv:0,note:""},
+            ellaine:{items:[["Petchay",79,32],["Sayote",81,32],["Broccoli",68,90],["Potato",247,38],["Celery",16,75],["Baguio beans",80,85],["Sweet peas",27,75],["Carrot",68,45]],less:40000,adv:0,note:""},
+            judy:{items:[["Cauliflower",172,150]],less:0,adv:0,note:""},
+            pataray:{items:[["Cauliflower",420,150]],less:0,adv:0,note:""}
           }
         }
       },
@@ -385,6 +396,17 @@ var selectedPurchaser="terry";
 var dashOpen=false;
 
 function $(id){return document.getElementById(id)}
+
+/* Initialize or lazily resolve Supabase client so late CDN loads never break buttons */
+function getSb(){
+  if(sbClient)return sbClient;
+  if(window.supabase&&typeof window.supabase.createClient==="function"){
+    try{
+      sbClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    }catch(e){}
+  }
+  return sbClient;
+}
 
 /* Safe numeric parser that strips currency symbols, commas, and whitespace */
 function num(v){
@@ -418,7 +440,7 @@ function note(t){
   if(!m)return;
   m.textContent=t;
   clearTimeout(note.t);
-  note.t=setTimeout(function(){m.textContent=""},2600);
+  note.t=setTimeout(function(){m.textContent=""},2800);
 }
 
 function setSyncState(state,text){
@@ -435,13 +457,28 @@ try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!db||!db.days)db=JSON.parse(JSON.stringify(SEED));
 if(!db.bal||typeof db.bal!=="object")db.bal=JSON.parse(JSON.stringify(SEED.bal));
 if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED.names));
+if(typeof db.bal.judy!=="number")db.bal.judy=0;
+if(typeof db.bal.pataray!=="number")db.bal.pataray=0;
 
 function saveLocal(){
   try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
 }
 
+function classifyDbError(err){
+  var msg=String((err&&(err.message||err.details||err.hint))||"").toLowerCase();
+  var code=String((err&&err.code)||"");
+  if(code==="42P01"||code==="PGRST205"||msg.indexOf("shared_ledgers")!==-1||msg.indexOf("does not exist")!==-1||msg.indexOf("schema cache")!==-1){
+    return "DB Table Missing - Run SQL";
+  }
+  if(code==="42501"||msg.indexOf("row-level security")!==-1||msg.indexOf("permission denied")!==-1){
+    return "RLS Policy Blocked - Check SQL";
+  }
+  return "Offline / Retry";
+}
+
 async function pushCloud(){
-  if(!sbClient||!currentUser){
+  var sb=getSb();
+  if(!sb||!currentUser){
     setSyncState("err","Offline / Local");
     return;
   }
@@ -453,7 +490,7 @@ async function pushCloud(){
   hasPendingSync=false;
   setSyncState("busy","Syncing...");
   try{
-    var res=await sbClient.from("shared_ledgers").upsert({
+    var res=await sb.from("shared_ledgers").upsert({
       store_id:STORE_ID,
       data:db,
       updated_by:currentUser.email||currentUser.id,
@@ -462,7 +499,7 @@ async function pushCloud(){
     if(res.error)throw res.error;
     setSyncState("ok","Synced");
   }catch(err){
-    setSyncState("err","Offline / Retry");
+    setSyncState("err",classifyDbError(err));
   }finally{
     isSyncing=false;
     if(hasPendingSync)pushCloud();
@@ -481,21 +518,22 @@ function save(immediate){
   }
 }
 
-async function loadCloudLedger(user){
-  currentUser=user;
-  var displayName=(user.user_metadata&&user.user_metadata.full_name)?user.user_metadata.full_name:(user.email||"");
-  $("userEmail").textContent=displayName;
-  $("authScreen").hidden=true;
-  $("main").hidden=false;
-  setSyncState("busy","Loading shared ledger...");
+/* Non-blocking cloud fetch: immediately opens ledger UI first, then syncs shared_ledgers asynchronously */
+async function syncFromCloud(){
+  var sb=getSb();
+  if(!sb||!currentUser)return;
+  setSyncState("busy","Syncing...");
   try{
-    var res=await sbClient.from("shared_ledgers").select("data, updated_at, updated_by").eq("store_id",STORE_ID).maybeSingle();
+    var res=await sb.from("shared_ledgers").select("data, updated_at, updated_by").eq("store_id",STORE_ID).maybeSingle();
     if(res.error)throw res.error;
     if(res.data&&res.data.data&&res.data.data.days){
       db=res.data.data;
       if(!db.bal||typeof db.bal!=="object")db.bal=JSON.parse(JSON.stringify(SEED.bal));
       if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED.names));
+      if(typeof db.bal.judy!=="number")db.bal.judy=0;
+      if(typeof db.bal.pataray!=="number")db.bal.pataray=0;
       saveLocal();
+      render();
       setSyncState("ok","Synced");
     }else{
       if(!db||!db.days)db=JSON.parse(JSON.stringify(SEED));
@@ -503,10 +541,21 @@ async function loadCloudLedger(user){
       await pushCloud();
     }
   }catch(err){
-    setSyncState("err","Offline / Local");
-    note("Loaded local cache");
+    setSyncState("err",classifyDbError(err));
+    note("Using local cache ("+classifyDbError(err)+")");
   }
+}
+
+function enterApp(user){
+  currentUser=user;
+  var displayName=(user.user_metadata&&user.user_metadata.full_name)?user.user_metadata.full_name:(user.email||"Authorized User");
+  $("userEmail").textContent=displayName;
+  $("authErr").textContent="";
+  $("authErr").classList.remove("auth-ok");
+  $("authScreen").hidden=true;
+  $("main").hidden=false;
   render();
+  syncFromCloud();
 }
 
 function showLoginScreen(){
@@ -517,59 +566,11 @@ function showLoginScreen(){
   $("authErr").textContent="";
   $("authErr").classList.remove("auth-ok");
 }
-}
-
-function save(immediate){
-  saveLocal();
-  if(!currentUser)return;
-  setSyncState("busy","Syncing...");
-  clearTimeout(syncTimer);
-  if(immediate){
-    pushCloud();
-  }else{
-    syncTimer=setTimeout(pushCloud,800);
-  }
-}
-
-async function loadCloudLedger(user){
-  currentUser=user;
-  $("userEmail").textContent=user.email||"";
-  $("authScreen").hidden=true;
-  $("main").hidden=false;
-  setSyncState("busy","Loading cloud...");
-  try{
-    var res=await sbClient.from("ledger_store").select("data, updated_at").eq("user_id",user.id).maybeSingle();
-    if(res.error)throw res.error;
-    if(res.data&&res.data.data&&res.data.data.days){
-      db=res.data.data;
-      if(!db.bal||typeof db.bal!=="object")db.bal=JSON.parse(JSON.stringify(SEED.bal));
-      if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED.names));
-      saveLocal();
-      setSyncState("ok","Synced");
-    }else{
-      if(!db||!db.days)db=JSON.parse(JSON.stringify(SEED));
-      saveLocal();
-      await pushCloud();
-    }
-  }catch(err){
-    setSyncState("err","Offline / Local");
-    note("Loaded local cache");
-  }
-  render();
-}
-
-function showLoginScreen(){
-  currentUser=null;
-  clearTimeout(syncTimer);
-  $("main").hidden=true;
-  $("authScreen").hidden=false;
-  $("authErr").textContent="";
-}
 
 function blank(){
   var p={};
   ORDER.forEach(function(k){
-    p[k]={items:[],less:"",adv:""};
+    p[k]={items:[],less:"",adv:"",note:""};
   });
   return{p:p};
 }
@@ -586,7 +587,7 @@ function cloneItemsFromPrev(d){
       var nm=Array.isArray(r)?(r[0]||""):(r.name||"");
       return{name:nm,qty:"",price:""};
     });
-    p[k]={items:items,less:"",adv:""};
+    p[k]={items:items,less:"",adv:"",note:""};
   });
   return{p:p};
 }
@@ -594,8 +595,9 @@ function cloneItemsFromPrev(d){
 function getDay(d){
   if(!db.days[d])db.days[d]=cloneItemsFromPrev(d);
   ORDER.forEach(function(k){
-    if(!db.days[d].p[k])db.days[d].p[k]={items:[],less:"",adv:""};
+    if(!db.days[d].p[k])db.days[d].p[k]={items:[],less:"",adv:"",note:""};
     if(!Array.isArray(db.days[d].p[k].items))db.days[d].p[k].items=[];
+    if(db.days[d].p[k].note===undefined)db.days[d].p[k].note="";
     db.days[d].p[k].items=db.days[d].p[k].items.map(function(r){
       return Array.isArray(r)?{name:r[0]||"",qty:r[1]||"",price:r[2]||""}:r;
     });
@@ -631,7 +633,7 @@ function kgSum(day,p){
   return day.p[p].items.reduce(function(s,it){return s+num(it.qty)},0);
 }
 
-/* Automatic carryover from prior dates' total debt across all recorded dates k < d */
+/* Automatic carryover from prior dates' ending debt across all recorded dates k < d */
 function autoBalBefore(p,d){
   var b=num(db.bal&&db.bal[p]);
   Object.keys(db.days||{}).sort().forEach(function(k){
@@ -647,7 +649,7 @@ function balBefore(p,d){
   return autoBalBefore(p,d);
 }
 
-/* Formula: Purchase + Previous Balance - Advance - Less = Total Debt */
+/* Formula: Today's Purchase + Previous Balance - Advance - Less = Ending Balance */
 function fin(d,p){
   var day=getDay(d),o=day.p[p];
   return buy(day,p)+balBefore(p,d)-num(o.adv)-num(o.less);
@@ -681,11 +683,13 @@ function render(){
     return '<section class="card p-'+p+'"><h2><input class="ttl" data-name="'+p+'" value="'+esc(nm(day,p))+'">'+
            '<button type="button" data-add="'+p+'">+ Row</button></h2>'+
            '<table><thead><tr><th>Item</th><th class="n">Kg</th><th class="n">Price</th><th class="n">Total</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'+
-           '<div class="sum"><div><span>Total today</span><b id="b-'+p+'"></b></div>'+
-           '<div><label for="o-'+p+'">Previous balance</label><span class="prev-wrap"><button type="button" class="rst" id="r-'+p+'" data-rst="'+p+'" title="Reset to auto carryover" hidden>&#8634;</button><input id="o-'+p+'" inputmode="decimal" data-p="'+p+'" data-f="prev" placeholder="Auto"></span></div>'+
-           '<div><label for="l-'+p+'">Less</label><input id="l-'+p+'" inputmode="decimal" data-p="'+p+'" data-f="less" value="'+esc(o.less)+'"></div>'+
-           '<div><label for="a-'+p+'">Advance</label><input id="a-'+p+'" inputmode="decimal" data-p="'+p+'" data-f="adv" value="'+esc(o.adv)+'"></div>'+
-           '<div class="fin"><span>Total debt</span><b id="f-'+p+'"></b></div></div></section>';
+           '<div class="sum"><div><span>Today\'s Purchase</span><b id="b-'+p+'"></b></div>'+
+           '<div><label for="o-'+p+'">Previous Balance</label><span class="prev-wrap"><button type="button" class="rst" id="r-'+p+'" data-rst="'+p+'" title="Reset to auto carryover" hidden>&#8634;</button><input id="o-'+p+'" inputmode="decimal" data-p="'+p+'" data-f="prev" placeholder="Auto"></span></div>'+
+           '<div><span>Total Due</span><b id="td-'+p+'"></b></div>'+
+           '<div><label for="l-'+p+'">Less (Payment)</label><input id="l-'+p+'" inputmode="decimal" data-p="'+p+'" data-f="less" value="'+esc(o.less)+'"></div>'+
+           '<div><label for="a-'+p+'">Advance / Deposit</label><input id="a-'+p+'" inputmode="decimal" data-p="'+p+'" data-f="adv" value="'+esc(o.adv)+'"></div>'+
+           '<div class="note-row"><label for="n-'+p+'">Notes</label><input class="note-inp" id="n-'+p+'" data-p="'+p+'" data-f="note" value="'+esc(o.note||"")+'" placeholder="Optional note"></div>'+
+           '<div class="fin"><span>Ending Balance</span><b id="f-'+p+'"></b></div></div></section>';
   }).join("");
   calc();
 }
@@ -717,19 +721,20 @@ function calc(){
     }
     if(rstBtn)rstBtn.hidden=!hasOverride;
 
-    var b=buy(day,p),pb=balBefore(p,d),ls=num(o.less),ad=num(o.adv),f=fin(d,p);
+    var b=buy(day,p),pb=balBefore(p,d),due=b+pb,ls=num(o.less),ad=num(o.adv),f=fin(d,p);
     totBuy+=b;totPrev+=pb;totLess+=ls;totAdv+=ad;all+=f;
     $("b-"+p).textContent=peso(b);
+    if($("td-"+p))$("td-"+p).textContent=peso(due);
     $("f-"+p).textContent=peso(f);
     purchasersHtml+='<div class="p-'+p+'">'+esc(nm(day,p))+"<b>"+peso(f)+"</b></div>";
   });
 
-  var st='<div class="tot-box">Total purchase<b>'+peso(totBuy)+"</b></div>"+
-         '<div class="tot-box">Total previous balance<b>'+peso(totPrev)+"</b></div>"+
-         '<div class="tot-box">Total less<b>'+peso(totLess)+"</b></div>"+
-         '<div class="tot-box">Total advance<b>'+peso(totAdv)+"</b></div>"+
+  var st='<div class="tot-box">Total Previous Balance<b>'+peso(totPrev)+"</b></div>"+
+         '<div class="tot-box">Total Purchases<b>'+peso(totBuy)+"</b></div>"+
+         '<div class="tot-box">Total Less<b>'+peso(totLess)+"</b></div>"+
+         '<div class="tot-box">Total Advance<b>'+peso(totAdv)+"</b></div>"+
          purchasersHtml+
-         '<div class="all">Total debt<b>'+peso(all)+"</b></div>";
+         '<div class="all">Net Ending Balance<b>'+peso(all)+"</b></div>";
   $("strip").innerHTML=st;
 
   var t="",sum=0;
@@ -819,7 +824,7 @@ function renderDashboard(){
     '<div class="dash-top p-'+p+'">'+
       '<div class="dash-title">'+
         '<h2>'+esc(pName)+' — Date-by-Date Ledger History</h2>'+
-        '<span class="dash-sub">Purchaser: '+esc(pName)+' &bull; '+historyRows.length+' Day(s) &bull; Current Debt: '+peso(latestDebt)+'</span>'+
+        '<span class="dash-sub">Purchaser: '+esc(pName)+' &bull; '+historyRows.length+' Day(s) &bull; Current Balance: '+peso(latestDebt)+'</span>'+
       '</div>'+
       '<div class="dash-pick">'+
         '<select id="dashSelect" aria-label="Select purchaser">'+optionsHtml+'</select>'+
@@ -834,7 +839,7 @@ function renderDashboard(){
       '<div class="kpi"><span>Cumulative Purchase</span><b>'+peso(cumBuy)+'</b></div>'+
       '<div class="kpi"><span>Cumulative Advance &amp; Less</span><b>'+peso(cumAdv+cumLess)+'</b><span class="dash-sub">Adv: '+peso(cumAdv)+' &bull; Less: '+peso(cumLess)+'</span></div>'+
       '<div class="kpi"><span>Cumulative Kg</span><b>'+fmtKg(cumKg)+' kg</b></div>'+
-      '<div class="kpi debt hi"><span>Current Debt ('+esc(latestDate)+')</span><b>'+peso(latestDebt)+'</b></div>'+
+      '<div class="kpi debt hi"><span>Net Ending Balance ('+esc(latestDate)+')</span><b>'+peso(latestDebt)+'</b></div>'+
     '</div>'+
 
     '<div class="dash-sec-title"><span>Selected Date Breakdown ('+esc(curDate)+')</span></div>'+
@@ -842,14 +847,14 @@ function renderDashboard(){
       '<div class="kpi"><span>Purchase Today</span><b>'+peso(curBuy)+'</b></div>'+
       '<div class="kpi"><span>Previous Balance</span><b>'+peso(curPrev)+'</b></div>'+
       '<div class="kpi"><span>Advance &amp; Less Today</span><b>'+peso(curAdv+curLess)+'</b><span class="dash-sub">Adv: '+peso(curAdv)+' &bull; Less: '+peso(curLess)+'</span></div>'+
-      '<div class="kpi debt hi"><span>Current Debt ('+esc(curDate)+')</span><b>'+peso(curFin)+'</b></div>'+
+      '<div class="kpi debt hi"><span>Ending Balance ('+esc(curDate)+')</span><b>'+peso(curFin)+'</b></div>'+
     '</div>'+
 
     '<div class="dbox history-report-box p-'+p+'">'+
       '<h3><span>Date-by-Date Ledger History — '+esc(pName)+'</span><span class="dash-sub">'+esc(db.store||"")+'</span></h3>'+
       '<div class="dbox-scroll">'+
         '<table class="dtable">'+
-          '<thead><tr><th>Date</th><th class="n">Purchase</th><th class="n">Advance</th><th class="n">Balance</th><th class="n">Less</th><th class="n">Current Debt</th></tr></thead>'+
+          '<thead><tr><th>Date</th><th class="n">Purchase</th><th class="n">Advance</th><th class="n">Prev Balance</th><th class="n">Less</th><th class="n">Ending Balance</th></tr></thead>'+
           '<tbody>'+histHtml+'</tbody>'+
           '<tfoot><tr><td>TOTAL</td><td class="n">'+peso(cumBuy)+'</td><td class="n">'+peso(cumAdv)+'</td><td class="n">-</td><td class="n">'+peso(cumLess)+'</td><td class="n">'+peso(latestDebt)+'</td></tr></tfoot>'+
         '</table>'+
@@ -1045,6 +1050,11 @@ $("grid").addEventListener("keydown",function(e){
     }
     if(f==="adv"){
       if(dir===-1)focusTarget($("l-"+p));
+      else if(dir===1)focusTarget($("n-"+p));
+      return;
+    }
+    if(f==="note"){
+      if(dir===-1)focusTarget($("a-"+p));
       return;
     }
   }
@@ -1059,6 +1069,16 @@ $("date").value=START;
 $("date").addEventListener("change",render);
 $("prev").addEventListener("click",function(){shift(-1)});
 $("next").addEventListener("click",function(){shift(1)});
+
+$("carryBtn").addEventListener("click",function(){
+  var d=cur(),day=getDay(d);
+  ORDER.forEach(function(p){
+    delete day.p[p].prev;
+  });
+  save();
+  calc();
+  note("Synced previous day ending balances");
+});
 
 /* Single-page 8.5in x 13in Portrait Print Fit */
 function fitPrint(){
@@ -1105,11 +1125,11 @@ function summary(){
     out.push(nm(day,p)+": "+peso(f));
   });
   out.push("",
-    "TOTAL PURCHASE: "+peso(totBuy),
     "TOTAL PREVIOUS BALANCE: "+peso(totPrev),
+    "TOTAL PURCHASES: "+peso(totBuy),
     "TOTAL LESS: "+peso(totLess),
     "TOTAL ADVANCE: "+peso(totAdv),
-    "TOTAL DEBT: "+peso(all)
+    "NET ENDING BALANCE: "+peso(all)
   );
   return out.join("\n");
 }
@@ -1118,8 +1138,6 @@ $("send").addEventListener("click",function(){
   var t=summary();
   if(navigator.share){
     navigator.share({title:db.store,text:t}).catch(function(){});
-  }else if(navigator.clipboard){
-    navigator.clipboard.writeText(t).then(function(){note("Summary copied")});
   }else{
     var ta=document.createElement("textarea");
     ta.value=t;
@@ -1149,6 +1167,8 @@ $("file").addEventListener("change",function(e){
       db=j;
       if(!db.bal||typeof db.bal!=="object")db.bal=JSON.parse(JSON.stringify(SEED.bal));
       if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED.names));
+      if(typeof db.bal.judy!=="number")db.bal.judy=0;
+      if(typeof db.bal.pataray!=="number")db.bal.pataray=0;
       save(true);
       render();
       note("Backup loaded & synced");
@@ -1210,14 +1230,16 @@ $("tabSignUp").addEventListener("click",function(){setAuthMode("signup")});
 
 $("authForm").addEventListener("submit",async function(e){
   e.preventDefault();
-  if(!sbClient){
-    $("authErr").textContent="Supabase SDK failed to load. Check internet connection.";
+  var sb=getSb();
+  var errBox=$("authErr");
+  if(!sb){
+    errBox.classList.remove("auth-ok");
+    errBox.textContent="Unable to load Supabase SDK. Check your internet connection and refresh.";
     return;
   }
   var email=$("authEmail").value.trim();
   var password=$("authPass").value;
   var btn=$("authSubmit");
-  var errBox=$("authErr");
   errBox.textContent="";
   errBox.classList.remove("auth-ok");
 
@@ -1238,7 +1260,7 @@ $("authForm").addEventListener("submit",async function(e){
   btn.textContent=authMode==="signup"?"Creating account...":"Signing in...";
   try{
     if(authMode==="signup"){
-      var signUpRes=await sbClient.auth.signUp({
+      var signUpRes=await sb.auth.signUp({
         email:email,
         password:password,
         options:{data:{full_name:$("authName").value.trim()}}
@@ -1246,20 +1268,26 @@ $("authForm").addEventListener("submit",async function(e){
       if(signUpRes.error)throw signUpRes.error;
       $("authPass").value="";
       $("authInvite").value="";
-      if(signUpRes.data&&signUpRes.data.session&&signUpRes.data.session.user){
-        await loadCloudLedger(signUpRes.data.session.user);
+      var signedUser=(signUpRes.data&&signUpRes.data.session&&signUpRes.data.session.user)||(signUpRes.data&&signUpRes.data.user);
+      if(signUpRes.data&&signUpRes.data.session&&signedUser){
+        enterApp(signedUser);
       }else{
         errBox.classList.add("auth-ok");
-        errBox.textContent="Account created! Check your email to confirm, or sign in now.";
+        errBox.textContent="Account created! Check your email to confirm (or disable 'Confirm email' in Supabase), then sign in.";
         setAuthMode("signin");
       }
     }else{
-      var res=await sbClient.auth.signInWithPassword({email:email,password:password});
+      var res=await sb.auth.signInWithPassword({email:email,password:password});
       if(res.error)throw res.error;
       $("authPass").value="";
+      var loggedUser=(res.data&&res.data.user)||(res.data&&res.data.session&&res.data.session.user);
+      if(loggedUser){
+        enterApp(loggedUser);
+      }
     }
   }catch(err){
-    errBox.textContent=(err&&err.message)?err.message:"Authentication failed. Please try again.";
+    errBox.classList.remove("auth-ok");
+    errBox.textContent=(err&&err.message)?err.message:"Authentication failed. Please check your credentials.";
   }finally{
     btn.disabled=false;
     btn.textContent=authMode==="signup"?"Create Account":"Sign In";
@@ -1267,39 +1295,49 @@ $("authForm").addEventListener("submit",async function(e){
 });
 
 $("syncNowBtn").addEventListener("click",function(){
-  pushCloud();
+  syncFromCloud();
 });
 
 $("signOutBtn").addEventListener("click",async function(){
   clearTimeout(syncTimer);
-  if(sbClient){
-    try{await sbClient.auth.signOut()}catch(e){}
+  var sb=getSb();
+  if(sb){
+    try{await sb.auth.signOut()}catch(e){}
   }
   showLoginScreen();
 });
 
-if(sbClient){
-  sbClient.auth.onAuthStateChange(function(event,session){
+function initAuth(){
+  var sb=getSb();
+  if(!sb){
+    $("authErr").textContent="Unable to connect to Supabase authentication. Please check internet connection.";
+    return;
+  }
+  sb.auth.onAuthStateChange(function(event,session){
     if(session&&session.user){
       if(!currentUser||currentUser.id!==session.user.id){
-        loadCloudLedger(session.user);
+        enterApp(session.user);
       }
-    }else{
+    }else if(event==="SIGNED_OUT"){
       showLoginScreen();
     }
   });
-  sbClient.auth.getSession().then(function(res){
+  sb.auth.getSession().then(function(res){
     var session=res&&res.data&&res.data.session;
     if(session&&session.user){
-      loadCloudLedger(session.user);
+      enterApp(session.user);
     }else{
       showLoginScreen();
     }
   }).catch(function(){
     showLoginScreen();
   });
+}
+
+if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",initAuth);
 }else{
-  $("authErr").textContent="Unable to connect to Supabase authentication.";
+  initAuth();
 }
 })();
 </script>
