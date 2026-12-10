@@ -35,6 +35,7 @@ input:focus,select:focus{outline:2px solid var(--g);border-color:transparent}
 .date input{width:165px;font-weight:700}
 button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 13px;font-weight:700;cursor:pointer;white-space:nowrap}
 button:hover{border-color:var(--g)}
+button:disabled{opacity:.6;cursor:not-allowed}
 .pri{background:var(--g);color:var(--bg);border-color:var(--g)}
 
 /* Symmetrical 4-column Summary Strip */
@@ -127,6 +128,29 @@ body.dash-mode .ledger-view{display:none}
 .dtable tfoot td{font-weight:800;background:rgba(0,0,0,.03);border-top:2px solid var(--line)}
 .date-link{background:none;border:0;padding:0;color:var(--acc,var(--g));text-decoration:underline;font-weight:800;cursor:pointer}
 .date-link:hover{color:var(--ink)}
+
+/* Supabase Login Overlay & Sync Status Controls */
+.auth-screen{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.auth-screen[hidden]{display:none!important}
+.auth-card{width:100%;max-width:410px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--g);border-radius:10px;padding:22px 22px 18px;box-shadow:0 12px 30px rgba(0,0,0,.09)}
+.auth-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.auth-badge{font-size:.75rem;font-weight:800;letter-spacing:.4px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--g);border:1px solid var(--line)}
+.auth-card h1{margin:0 0 4px;font-size:1.12rem;font-weight:800;line-height:1.25;text-transform:uppercase}
+.auth-card p{margin:0 0 16px;font-size:.9rem;color:var(--mute);font-weight:600}
+.auth-field{margin-bottom:12px}
+.auth-pass-wrap{position:relative;display:flex;align-items:center}
+.auth-pass-wrap input{padding-right:64px}
+.auth-toggle{position:absolute;right:6px;padding:4px 8px;font-size:.78rem;border-radius:4px;background:var(--soft);border:1px solid var(--line)}
+.auth-submit{width:100%;padding:10px 14px;font-size:1rem;margin-top:4px}
+.auth-err{margin-top:10px;font-size:.86rem;font-weight:700;color:var(--red);min-height:1.2em}
+.auth-foot{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--mute);font-weight:600}
+
+.sync-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sync-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800;background:var(--soft);color:var(--g);border:1px solid var(--line);white-space:nowrap}
+.sync-pill.busy{color:#b45309;background:#fef3c7;border-color:#f59e0b}
+.sync-pill.err{color:var(--red);background:#fee2e2;border-color:#ef4444}
+.user-tag{font-size:.82rem;font-weight:700;color:var(--mute);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-foot{margin-top:14px;text-align:right;font-size:.78rem;color:var(--mute);font-weight:600}
 </style>
 
 <style id="pcss" media="print">
@@ -134,7 +158,7 @@ body.dash-mode .ledger-view{display:none}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html:root[data-theme],html:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#111;--line:#333;--soft:#eef5f1;--g:#164e34;--red:#991b1b}
 body{background:#fff;color:#000;padding:0;font:600 8.8pt/1.15 Arial,Helvetica,sans-serif}
-.bar,#msg,button,.rst,#prev,#next,#theme,#dashBtn,th:last-child,td:last-child{display:none!important}
+.bar,#msg,button,.rst,#prev,#next,#theme,#dashBtn,.auth-screen,.sync-bar,.site-foot,th:last-child,td:last-child{display:none!important}
 
 /* Date-by-Date Ledger History Print Layout (8.5in x 13in Portrait, 1-line rows, single total line, no item lines) */
 body.dash-mode.print-history-mode .ledger-view{display:none!important}
@@ -212,9 +236,40 @@ td.t{padding-right:3pt;font-size:7.6pt;font-weight:700;color:#000!important}
 #qty{grid-template-columns:repeat(4,1fr);gap:0 8pt;padding:2.5pt 5pt;font-size:8.2pt;font-weight:700;border:.8pt solid #164e34!important;border-radius:3pt;background:#f8faf9!important;color:#000!important}
 #qty div{padding:1pt 0;border-bottom:.4pt dashed #999}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<main id="main">
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="auth-badge">CLOUD LEDGER</span>
+      <span class="auth-badge">ranz.dev</span>
+    </div>
+    <h1>LEONY AND JOEL VEGETABLE AD GROCERY STORE</h1>
+    <p>Baguio Debt Ledger &mdash; Sign in to sync records</p>
+    <form id="authForm">
+      <div class="auth-field">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" autocomplete="username" required placeholder="you@example.com">
+      </div>
+      <div class="auth-field">
+        <label for="authPass">Password</label>
+        <div class="auth-pass-wrap">
+          <input id="authPass" type="password" autocomplete="current-password" required placeholder="Enter password">
+          <button type="button" class="auth-toggle" id="togglePass">Show</button>
+        </div>
+      </div>
+      <button type="submit" class="pri auth-submit" id="authSubmit">Sign In</button>
+      <div class="auth-err" id="authErr" role="alert"></div>
+    </form>
+    <div class="auth-foot">
+      <span>Protected Cloud Ledger</span>
+      <button type="button" id="authThemeBtn" style="padding:4px 9px;font-size:.78rem"></button>
+    </div>
+  </div>
+</div>
+
+<main id="main" hidden>
   <header>
     <div class="grow">
       <label for="store">Store name</label>
@@ -229,6 +284,12 @@ td.t{padding-right:3pt;font-size:7.6pt;font-weight:700;color:#000!important}
       <button id="next" type="button" title="Next day">&#8250;</button>
     </div>
     <div class="hdr-actions">
+      <div class="sync-bar">
+        <span class="sync-pill" id="syncStatus">Connecting...</span>
+        <button id="syncNowBtn" type="button" title="Sync now">Sync</button>
+        <span class="user-tag" id="userEmail"></span>
+        <button id="signOutBtn" type="button">Sign Out</button>
+      </div>
       <button id="dashBtn" type="button">Purchaser Dashboard</button>
       <button id="theme" type="button"></button>
     </div>
@@ -254,11 +315,20 @@ td.t{padding-right:3pt;font-size:7.6pt;font-weight:700;color:#000!important}
   </div>
 
   <section class="dash" id="dash"></section>
+  <div class="site-foot">Baguio Debt Ledger &bull; ranz.dev</div>
 </main>
 
 <script>
 (function(){
 "use strict";
+
+var SUPABASE_URL="https://xbdpazfrsekefwxuhjgx.supabase.co",
+    SUPABASE_KEY="sb_publishable_ZavmStzxFVrF4E-PXvsx7A_00OBevaf",
+    sbClient=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null,
+    currentUser=null,
+    syncTimer=null,
+    isSyncing=false,
+    hasPendingSync=false;
 
 var KEY="baguio_debt_ledger_v1",
     THEME="baguio_theme",
@@ -332,15 +402,98 @@ function note(t){
   note.t=setTimeout(function(){m.textContent=""},2600);
 }
 
+function setSyncState(state,text){
+  var el=$("syncStatus");
+  if(!el)return;
+  el.classList.remove("busy","err");
+  if(state==="busy")el.classList.add("busy");
+  if(state==="err")el.classList.add("err");
+  el.textContent=text;
+}
+
 var db;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!db||!db.days)db=JSON.parse(JSON.stringify(SEED));
 if(!db.bal||typeof db.bal!=="object")db.bal=JSON.parse(JSON.stringify(SEED.bal));
 if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED.names));
-save();
 
-function save(){
+function saveLocal(){
   try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+}
+
+async function pushCloud(){
+  if(!sbClient||!currentUser){
+    setSyncState("err","Offline / Local");
+    return;
+  }
+  if(isSyncing){
+    hasPendingSync=true;
+    return;
+  }
+  isSyncing=true;
+  hasPendingSync=false;
+  setSyncState("busy","Syncing...");
+  try{
+    var res=await sbClient.from("ledger_store").upsert({
+      user_id:currentUser.id,
+      data:db,
+      updated_at:new Date().toISOString()
+    },{onConflict:"user_id"});
+    if(res.error)throw res.error;
+    setSyncState("ok","Synced");
+  }catch(err){
+    setSyncState("err","Offline / Retry");
+  }finally{
+    isSyncing=false;
+    if(hasPendingSync)pushCloud();
+  }
+}
+
+function save(immediate){
+  saveLocal();
+  if(!currentUser)return;
+  setSyncState("busy","Syncing...");
+  clearTimeout(syncTimer);
+  if(immediate){
+    pushCloud();
+  }else{
+    syncTimer=setTimeout(pushCloud,800);
+  }
+}
+
+async function loadCloudLedger(user){
+  currentUser=user;
+  $("userEmail").textContent=user.email||"";
+  $("authScreen").hidden=true;
+  $("main").hidden=false;
+  setSyncState("busy","Loading cloud...");
+  try{
+    var res=await sbClient.from("ledger_store").select("data, updated_at").eq("user_id",user.id).maybeSingle();
+    if(res.error)throw res.error;
+    if(res.data&&res.data.data&&res.data.data.days){
+      db=res.data.data;
+      if(!db.bal||typeof db.bal!=="object")db.bal=JSON.parse(JSON.stringify(SEED.bal));
+      if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED.names));
+      saveLocal();
+      setSyncState("ok","Synced");
+    }else{
+      if(!db||!db.days)db=JSON.parse(JSON.stringify(SEED));
+      saveLocal();
+      await pushCloud();
+    }
+  }catch(err){
+    setSyncState("err","Offline / Local");
+    note("Loaded local cache");
+  }
+  render();
+}
+
+function showLoginScreen(){
+  currentUser=null;
+  clearTimeout(syncTimer);
+  $("main").hidden=true;
+  $("authScreen").hidden=false;
+  $("authErr").textContent="";
 }
 
 function blank(){
@@ -926,9 +1079,9 @@ $("file").addEventListener("change",function(e){
       db=j;
       if(!db.bal||typeof db.bal!=="object")db.bal=JSON.parse(JSON.stringify(SEED.bal));
       if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED.names));
-      save();
+      save(true);
       render();
-      note("Backup loaded");
+      note("Backup loaded & synced");
     }catch(x){
       note("Invalid backup file");
     }
@@ -943,15 +1096,84 @@ function setTheme(t){
   else delete root.dataset.theme;
   localStorage.setItem(THEME,t||"");
   var dark=(t||((matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light"))==="dark";
-  $("theme").textContent=dark?"\u2600 Light mode":"\uD83C\uDF19 Dark mode";
+  var label=dark?"\u2600 Light mode":"\uD83C\uDF19 Dark mode";
+  $("theme").textContent=label;
+  if($("authThemeBtn"))$("authThemeBtn").textContent=label;
 }
-$("theme").addEventListener("click",function(){
+function toggleTheme(){
   var dark=(root.dataset.theme||((matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light"))==="dark";
   setTheme(dark?"light":"dark");
-});
+}
+$("theme").addEventListener("click",toggleTheme);
+if($("authThemeBtn"))$("authThemeBtn").addEventListener("click",toggleTheme);
 setTheme(localStorage.getItem(THEME)||"");
 
-render();
+$("togglePass").addEventListener("click",function(){
+  var inp=$("authPass");
+  var show=inp.type==="password";
+  inp.type=show?"text":"password";
+  $("togglePass").textContent=show?"Hide":"Show";
+});
+
+$("authForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  if(!sbClient){
+    $("authErr").textContent="Supabase SDK failed to load. Check internet connection.";
+    return;
+  }
+  var email=$("authEmail").value.trim();
+  var password=$("authPass").value;
+  var btn=$("authSubmit");
+  $("authErr").textContent="";
+  btn.disabled=true;
+  btn.textContent="Signing in...";
+  try{
+    var res=await sbClient.auth.signInWithPassword({email:email,password:password});
+    if(res.error)throw res.error;
+    $("authPass").value="";
+  }catch(err){
+    $("authErr").textContent=(err&&err.message)?err.message:"Invalid email or password.";
+  }finally{
+    btn.disabled=false;
+    btn.textContent="Sign In";
+  }
+});
+
+$("syncNowBtn").addEventListener("click",function(){
+  pushCloud();
+});
+
+$("signOutBtn").addEventListener("click",async function(){
+  clearTimeout(syncTimer);
+  if(sbClient){
+    try{await sbClient.auth.signOut()}catch(e){}
+  }
+  showLoginScreen();
+});
+
+if(sbClient){
+  sbClient.auth.onAuthStateChange(function(event,session){
+    if(session&&session.user){
+      if(!currentUser||currentUser.id!==session.user.id){
+        loadCloudLedger(session.user);
+      }
+    }else{
+      showLoginScreen();
+    }
+  });
+  sbClient.auth.getSession().then(function(res){
+    var session=res&&res.data&&res.data.session;
+    if(session&&session.user){
+      loadCloudLedger(session.user);
+    }else{
+      showLoginScreen();
+    }
+  }).catch(function(){
+    showLoginScreen();
+  });
+}else{
+  $("authErr").textContent="Unable to connect to Supabase authentication.";
+}
 })();
 </script>
 </body>
