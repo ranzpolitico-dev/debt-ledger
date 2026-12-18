@@ -43,7 +43,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .ro-badge{display:none;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;white-space:nowrap}
 body.purchaser-readonly .ro-badge{display:inline-flex}
 body.purchaser-readonly .edit-only{display:none!important}
-body.purchaser-readonly.locked-purchaser .admin-switch-only{display:none!important}
+body.purchaser-readonly.guest-purchaser .staff-only{display:none!important}
 body.purchaser-readonly input[readonly],body.purchaser-readonly select[disabled]{background:rgba(0,0,0,.025);cursor:default}
 body.purchaser-readonly input[readonly]:focus,body.purchaser-readonly select[disabled]:focus{outline:none;border-color:var(--line)}
 
@@ -156,10 +156,10 @@ body.dash-mode .ledger-view{display:none}
 .auth-pass-wrap input{padding-right:64px}
 .auth-toggle{position:absolute;right:6px;padding:4px 8px;font-size:.78rem;border-radius:4px;background:var(--soft);border:1px solid var(--line)}
 .auth-submit{width:100%;padding:10px 14px;font-size:1rem;margin-top:4px}
-.auth-divider{display:flex;align-items:center;gap:8px;margin:12px 0 10px;color:var(--mute);font-size:.78rem;font-weight:700;text-transform:uppercase}
+.auth-divider{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:.75rem;font-weight:800;color:var(--mute);text-transform:uppercase}
 .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
-.auth-purchaser-btn{width:100%;padding:10px 14px;font-size:.94rem;background:var(--soft);color:var(--g);border:1.5px solid var(--g)}
-.auth-purchaser-btn:hover{background:var(--g);color:#fff}
+.auth-ro-btn{width:100%;padding:9px 14px;font-size:.92rem;background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+.auth-ro-btn:hover{border-color:#d97706;background:#fde68a}
 .auth-err{margin-top:10px;font-size:.86rem;font-weight:700;color:var(--red);min-height:1.25em;line-height:1.35}
 .auth-ok{color:var(--g)!important}
 .auth-foot{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--mute);font-weight:600}
@@ -177,7 +177,7 @@ body.dash-mode .ledger-view{display:none}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html:root[data-theme],html:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#111;--line:#333;--soft:#eef5f1;--g:#164e34;--red:#991b1b}
 body{background:#fff;color:#000;padding:0;font:600 8.8pt/1.15 Arial,Helvetica,sans-serif}
-.bar,#msg,button,.rst,#prev,#next,#carryBtn,#theme,#dashBtn,.auth-screen,.sync-bar,.ro-badge,.site-foot,.note-row,th:last-child,td:last-child{display:none!important}
+.bar,#msg,button,.rst,#prev,#next,#carryBtn,#theme,#dashBtn,#purchaserViewBtn,.auth-screen,.sync-bar,.ro-badge,.site-foot,.note-row,th:last-child,td:last-child{display:none!important}
 
 /* Date-by-Date Ledger History Print Layout (8.5in x 13in Portrait) */
 body.dash-mode.print-history-mode .ledger-view{display:none!important}
@@ -298,12 +298,16 @@ if(!window.supabase){
         <input id="authInvite" type="text" autocomplete="off" placeholder="Enter store invite code">
       </div>
       <button type="submit" class="pri auth-submit" id="authSubmit">Sign In</button>
-      <div class="auth-divider">or</div>
-      <button type="button" class="auth-purchaser-btn" id="openPurchaserViewBtn">Open Purchaser View (Read-Only)</button>
       <div class="auth-err" id="authErr" role="alert"></div>
     </form>
+
+    <div class="auth-divider">or view only</div>
+    <button type="button" class="auth-ro-btn" id="openGuestPurchaserBtn">
+      Open Purchaser View (Read-Only)
+    </button>
+
     <div class="auth-foot">
-      <span>Authorized Staff &amp; Purchasers</span>
+      <span>Authorized Staff &amp; Family Only</span>
       <button type="button" id="authThemeBtn" style="padding:4px 9px;font-size:.78rem"></button>
     </div>
   </div>
@@ -328,11 +332,11 @@ if(!window.supabase){
       <span class="ro-badge" id="roBadge" title="Viewing mode only — editing is disabled">PURCHASER VIEW (READ-ONLY)</span>
       <div class="sync-bar">
         <span class="sync-pill" id="syncStatus">Ready</span>
-        <button id="syncNowBtn" type="button" title="Refresh &amp; sync latest data from cloud">Refresh</button>
+        <button id="syncNowBtn" type="button" title="Refresh &amp; sync latest data from cloud">Sync Now</button>
         <span class="user-tag edit-only" id="userEmail"></span>
-        <button id="signOutBtn" type="button">Sign Out</button>
+        <button id="signOutBtn" class="staff-only" type="button">Sign Out</button>
       </div>
-      <button id="purchaserViewBtn" class="admin-switch-only" type="button" title="Switch between Read-Only Purchaser View and Edit View">Purchaser View</button>
+      <button id="purchaserViewBtn" class="staff-only" type="button" title="Switch between Read-Only Purchaser View and Edit View">Purchaser View</button>
       <button id="dashBtn" type="button">Purchaser Dashboard</button>
       <button id="theme" type="button"></button>
     </div>
@@ -362,7 +366,7 @@ if(!window.supabase){
 </main>
 
 <script>
-(function(){
+document.addEventListener("DOMContentLoaded",function(){
 "use strict";
 
 var SUPABASE_URL="https://xbdpazfrsekefwxuhjgx.supabase.co",
@@ -371,10 +375,11 @@ var SUPABASE_URL="https://xbdpazfrsekefwxuhjgx.supabase.co",
     STORE_INVITE_CODE="LEONYJOEL2026",
     sbClient=null,
     currentUser=null,
-    guestPurchaserMode=false,
-    lockedPurchaserAccount=false,
     authMode="signin",
     syncTimer=null,
+    localSaveTimer=null,
+    hasPendingLocalSave=false,
+    balCache=null,
     isSyncing=false,
     hasPendingSync=false;
 
@@ -414,16 +419,18 @@ var KEY="baguio_debt_ledger_v1",
 var selectedPurchaser="terry";
 var dashOpen=false;
 var purchaserReadOnly=false;
-var urlPurchaserParam=false;
+var guestPurchaserMode=false;
+var urlForcePurchaser=false;
 
 try{
   var qv=new URLSearchParams(window.location.search).get("view");
   if(qv==="purchaser"||qv==="readonly"){
+    urlForcePurchaser=true;
     purchaserReadOnly=true;
-    urlPurchaserParam=true;
-    localStorage.setItem(VIEW_KEY,"1");
+    guestPurchaserMode=true;
   }else if(qv==="admin"||qv==="edit"){
     purchaserReadOnly=false;
+    guestPurchaserMode=false;
     localStorage.setItem(VIEW_KEY,"0");
   }else{
     purchaserReadOnly=localStorage.getItem(VIEW_KEY)==="1";
@@ -432,7 +439,7 @@ try{
 
 function $(id){return document.getElementById(id)}
 
-/* Initialize or lazily resolve Supabase client so late CDN loads never break buttons */
+/* Initialize or lazily resolve Supabase client */
 function getSb(){
   if(sbClient)return sbClient;
   if(window.supabase&&typeof window.supabase.createClient==="function"){
@@ -443,7 +450,7 @@ function getSb(){
   return sbClient;
 }
 
-/* Safe numeric parser that strips currency symbols, commas, and whitespace */
+/* Safe numeric parser */
 function num(v){
   if(typeof v==="number")return isFinite(v)?v:0;
   if(v===null||v===undefined)return 0;
@@ -488,25 +495,16 @@ function setSyncState(state,text){
 }
 
 function applyReadOnlyLock(){
-  var isLocked=guestPurchaserMode||lockedPurchaserAccount;
   document.body.classList.toggle("purchaser-readonly",purchaserReadOnly);
-  document.body.classList.toggle("locked-purchaser",isLocked);
+  document.body.classList.toggle("guest-purchaser",guestPurchaserMode);
 
   var btn=$("purchaserViewBtn");
   if(btn){
     btn.textContent=purchaserReadOnly?"Exit Purchaser View":"Purchaser View";
     btn.classList.toggle("pri",purchaserReadOnly);
   }
-  var signOutBtn=$("signOutBtn");
-  if(signOutBtn){
-    signOutBtn.textContent=guestPurchaserMode?"Staff Login":"Sign Out";
-  }
-
   var storeInp=$("store");
   if(storeInp)storeInp.readOnly=purchaserReadOnly;
-
-  var dashSel=$("dashSelect");
-  if(dashSel)dashSel.disabled=false;
 
   var mainEl=$("main");
   if(mainEl){
@@ -519,14 +517,15 @@ function applyReadOnlyLock(){
 }
 
 function setPurchaserReadOnly(ro){
-  if((guestPurchaserMode||lockedPurchaserAccount)&&!ro)return;
+  if(guestPurchaserMode&&!ro)return;
   purchaserReadOnly=!!ro;
   try{localStorage.setItem(VIEW_KEY,purchaserReadOnly?"1":"0")}catch(e){}
   applyReadOnlyLock();
   if(dashOpen)renderDashboard();
-  note(purchaserReadOnly?"Purchaser View (Read-Only) enabled":"Admin Editing enabled");
+  note(purchaserReadOnly?"Purchaser View (Read-Only) enabled":"Editing enabled");
 }
 
+/* ==================== DATA & PERFORMANCE OPTIMIZATIONS ==================== */
 var db;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!db||!db.days)db=JSON.parse(JSON.stringify(SEED));
@@ -535,9 +534,31 @@ if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED
 if(typeof db.bal.judy!=="number")db.bal.judy=0;
 if(typeof db.bal.pataray!=="number")db.bal.pataray=0;
 
-function saveLocal(){
+function saveLocalNow(){
+  clearTimeout(localSaveTimer);
+  localSaveTimer=null;
+  hasPendingLocalSave=false;
   try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
 }
+
+function saveLocal(){
+  hasPendingLocalSave=true;
+  clearTimeout(localSaveTimer);
+  localSaveTimer=setTimeout(saveLocalNow,300);
+}
+
+function flushLocalSave(){
+  if(hasPendingLocalSave||localSaveTimer){
+    saveLocalNow();
+  }
+}
+
+function invalidateBalCache(){
+  balCache=null;
+}
+
+window.addEventListener("beforeunload",flushLocalSave);
+window.addEventListener("pagehide",flushLocalSave);
 
 function classifyDbError(err){
   var msg=String((err&&(err.message||err.details||err.hint))||"").toLowerCase();
@@ -546,13 +567,14 @@ function classifyDbError(err){
     return "DB Table Missing - Run SQL";
   }
   if(code==="42501"||msg.indexOf("row-level security")!==-1||msg.indexOf("permission denied")!==-1){
-    return guestPurchaserMode?"Public Read Blocked - Sign In":"RLS Policy Blocked - Check SQL";
+    return "RLS Policy Blocked - Check SQL";
   }
-  return "Offline / Local Cache";
+  return "Offline / Retry";
 }
 
 async function pushCloud(){
-  if(purchaserReadOnly||guestPurchaserMode||lockedPurchaserAccount)return;
+  if(purchaserReadOnly||guestPurchaserMode)return;
+  flushLocalSave();
   var sb=getSb();
   if(!sb||!currentUser){
     setSyncState("err","Offline / Local");
@@ -578,13 +600,18 @@ async function pushCloud(){
     setSyncState("err",classifyDbError(err));
   }finally{
     isSyncing=false;
-    if(hasPendingSync&&!purchaserReadOnly)pushCloud();
+    if(hasPendingSync&&!purchaserReadOnly&&!guestPurchaserMode)pushCloud();
   }
 }
 
 function save(immediate){
-  if(purchaserReadOnly||guestPurchaserMode||lockedPurchaserAccount)return;
-  saveLocal();
+  if(purchaserReadOnly||guestPurchaserMode)return;
+  invalidateBalCache();
+  if(immediate){
+    saveLocalNow();
+  }else{
+    saveLocal();
+  }
   if(!currentUser)return;
   setSyncState("busy","Syncing...");
   clearTimeout(syncTimer);
@@ -595,11 +622,14 @@ function save(immediate){
   }
 }
 
-/* Non-blocking cloud fetch: works for authenticated staff AND Guest Purchaser Read-Only mode */
 async function syncFromCloud(){
   var sb=getSb();
-  if(!sb||(!currentUser&&!guestPurchaserMode))return;
-  setSyncState("busy","Loading...");
+  if(!sb){
+    setSyncState("err","Offline / Local");
+    return;
+  }
+  if(!currentUser&&!guestPurchaserMode)return;
+  setSyncState("busy","Syncing...");
   try{
     var res=await sb.from("shared_ledgers").select("data, updated_at, updated_by").eq("store_id",STORE_ID).maybeSingle();
     if(res.error)throw res.error;
@@ -609,66 +639,47 @@ async function syncFromCloud(){
       if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED.names));
       if(typeof db.bal.judy!=="number")db.bal.judy=0;
       if(typeof db.bal.pataray!=="number")db.bal.pataray=0;
-      saveLocal();
+      invalidateBalCache();
+      saveLocalNow();
       render();
       setSyncState("ok",guestPurchaserMode?"Live View":"Synced");
     }else{
       if(!db||!db.days)db=JSON.parse(JSON.stringify(SEED));
-      saveLocal();
-      if(!purchaserReadOnly&&currentUser){
+      invalidateBalCache();
+      saveLocalNow();
+      if(!purchaserReadOnly&&!guestPurchaserMode&&currentUser){
         await pushCloud();
       }else{
-        setSyncState("ok","Ready");
+        setSyncState("ok",guestPurchaserMode?"Live View":"Ready");
       }
     }
   }catch(err){
     setSyncState("err",classifyDbError(err));
-    note("Showing cached data ("+classifyDbError(err)+")");
+    note("Using local cache ("+classifyDbError(err)+")");
   }
 }
 
-function isPurchaserOnlyUser(user){
-  if(!user)return false;
-  var email=String(user.email||"").toLowerCase();
-  var role=String((user.user_metadata&&user.user_metadata.role)||"").toLowerCase();
-  return role==="purchaser"||email.indexOf("purchaser")!==-1;
-}
-
-function enterApp(user){
-  currentUser=user;
-  guestPurchaserMode=false;
-  lockedPurchaserAccount=isPurchaserOnlyUser(user);
-  if(lockedPurchaserAccount){
+function enterApp(user,isGuestPurchaser){
+  currentUser=user||null;
+  guestPurchaserMode=!!isGuestPurchaser;
+  if(guestPurchaserMode){
     purchaserReadOnly=true;
   }
-  var displayName=(user.user_metadata&&user.user_metadata.full_name)?user.user_metadata.full_name:(user.email||"Authorized User");
-  $("userEmail").textContent=displayName;
+  var displayName=guestPurchaserMode
+    ?"Purchaser (Read-Only)"
+    :((user&&user.user_metadata&&user.user_metadata.full_name)?user.user_metadata.full_name:((user&&user.email)||"Authorized User"));
+  if($("userEmail"))$("userEmail").textContent=displayName;
   $("authErr").textContent="";
   $("authErr").classList.remove("auth-ok");
   $("authScreen").hidden=true;
   $("main").hidden=false;
   render();
   syncFromCloud();
-}
-
-function enterGuestPurchaserView(){
-  currentUser=null;
-  guestPurchaserMode=true;
-  lockedPurchaserAccount=true;
-  purchaserReadOnly=true;
-  $("authErr").textContent="";
-  $("authErr").classList.remove("auth-ok");
-  $("authScreen").hidden=true;
-  $("main").hidden=false;
-  render();
-  syncFromCloud();
-  note("Purchaser View (Read-Only) — editing disabled");
 }
 
 function showLoginScreen(){
   currentUser=null;
   guestPurchaserMode=false;
-  lockedPurchaserAccount=false;
   clearTimeout(syncTimer);
   $("main").hidden=true;
   $("authScreen").hidden=false;
@@ -684,7 +695,6 @@ function blank(){
   return{p:p};
 }
 
-/* Carry forward item names from the latest prior date with qty and price cleared */
 function cloneItemsFromPrev(d){
   var prevDates=Object.keys(db.days).filter(function(k){return k<d}).sort();
   var srcKey=prevDates.length?prevDates[prevDates.length-1]:(db.days[START]&&START<d?START:null);
@@ -714,7 +724,6 @@ function getDay(d){
   return db.days[d];
 }
 
-/* Sync item name edits forward to later dates that have no entered qty/price yet */
 function syncItemsForward(fromDate,purchaserKey){
   if(purchaserReadOnly)return;
   var srcItems=getDay(fromDate).p[purchaserKey].items;
@@ -743,23 +752,34 @@ function kgSum(day,p){
   return day.p[p].items.reduce(function(s,it){return s+num(it.qty)},0);
 }
 
-/* Automatic carryover from prior dates' ending debt across all recorded dates k < d */
+/* Memoized automatic carryover across prior dates k < d */
 function autoBalBefore(p,d){
+  if(!balCache)balCache={};
+  var cacheKey=p+"|"+d;
+  if(Object.prototype.hasOwnProperty.call(balCache,cacheKey))return balCache[cacheKey];
+
   var b=num(db.bal&&db.bal[p]);
-  Object.keys(db.days||{}).sort().forEach(function(k){
-    if(k<d)b=fin(k,p);
-  });
+  var dates=Object.keys(db.days||{}).sort();
+  for(var idx=0;idx<dates.length;idx++){
+    var k=dates[idx];
+    if(k<d){
+      var kDay=getDay(k);
+      var kObj=kDay.p[p];
+      var prevVal=(kObj.prev!==undefined&&String(kObj.prev).trim()!=="")?num(kObj.prev):b;
+      balCache[p+"|"+k]=prevVal;
+      b=buy(kDay,p)+prevVal-num(kObj.adv)-num(kObj.less);
+    }
+  }
+  balCache[cacheKey]=b;
   return b;
 }
 
-/* Effective previous balance (manual override if present, otherwise automatic carryover) */
 function balBefore(p,d){
   var o=getDay(d).p[p];
   if(o.prev!==undefined&&String(o.prev).trim()!=="")return num(o.prev);
   return autoBalBefore(p,d);
 }
 
-/* Formula: Today's Purchase + Previous Balance - Advance - Less = Ending Balance */
 function fin(d,p){
   var day=getDay(d),o=day.p[p];
   return buy(day,p)+balBefore(p,d)-num(o.adv)-num(o.less);
@@ -805,13 +825,40 @@ function render(){
   applyReadOnlyLock();
 }
 
-function calc(){
-  var d=cur(),day=getDay(d),all=0,totBuy=0,totPrev=0,totLess=0,totAdv=0,purchasersHtml="",q={},order=[];
+/* Targeted DOM update for a single purchaser card (no #grid rebuild) */
+function updatePurchaserCard(p,d,rowIdx){
+  var day=getDay(d),o=day.p[p];
+  if(rowIdx!==undefined&&rowIdx>=0){
+    var it=o.items[rowIdx];
+    var cell=$("t-"+p+"-"+rowIdx);
+    if(cell&&it){
+      cell.textContent=(num(it.qty)&&num(it.price))?peso(num(it.qty)*num(it.price)):"";
+    }
+  }
+
+  var autoBal=autoBalBefore(p,d);
+  var hasOverride=o.prev!==undefined&&String(o.prev).trim()!=="";
+  var prevInp=$("o-"+p),rstBtn=$("r-"+p);
+  if(prevInp){
+    prevInp.classList.toggle("auto",!hasOverride);
+    if(document.activeElement!==prevInp){
+      var displayVal=hasOverride?num(o.prev):autoBal;
+      prevInp.value=(hasOverride&&String(o.prev).trim()==="-")?"-":fmtBal(displayVal);
+    }
+  }
+  if(rstBtn)rstBtn.hidden=purchaserReadOnly||!hasOverride;
+
+  var b=buy(day,p),pb=balBefore(p,d),due=b+pb,f=due-num(o.adv)-num(o.less);
+  if($("b-"+p))$("b-"+p).textContent=peso(b);
+  if($("td-"+p))$("td-"+p).textContent=peso(due);
+  if($("f-"+p))$("f-"+p).textContent=peso(f);
+}
+
+function updateSummaryStripAndQty(d){
+  var day=getDay(d),all=0,totBuy=0,totPrev=0,totLess=0,totAdv=0,purchasersHtml="",q={},order=[];
   ORDER.forEach(function(p){
     var o=day.p[p];
-    o.items.forEach(function(it,i){
-      var c=$("t-"+p+"-"+i);
-      if(c)c.textContent=(num(it.qty)&&num(it.price))?peso(num(it.qty)*num(it.price)):"";
+    o.items.forEach(function(it){
       var k=String(it.name).trim().toUpperCase();
       k=ALIAS[k]||k;
       if(k&&num(it.qty)){
@@ -819,34 +866,17 @@ function calc(){
         q[k]+=num(it.qty);
       }
     });
-
-    var autoBal=autoBalBefore(p,d);
-    var hasOverride=o.prev!==undefined&&String(o.prev).trim()!=="";
-    var prevInp=$("o-"+p),rstBtn=$("r-"+p);
-    if(prevInp){
-      prevInp.classList.toggle("auto",!hasOverride);
-      if(document.activeElement!==prevInp){
-        var displayVal=hasOverride?num(o.prev):autoBal;
-        prevInp.value=(hasOverride&&String(o.prev).trim()==="-")?"-":fmtBal(displayVal);
-      }
-    }
-    if(rstBtn)rstBtn.hidden=purchaserReadOnly||!hasOverride;
-
-    var b=buy(day,p),pb=balBefore(p,d),due=b+pb,ls=num(o.less),ad=num(o.adv),f=fin(d,p);
+    var b=buy(day,p),pb=balBefore(p,d),ls=num(o.less),ad=num(o.adv),f=b+pb-ad-ls;
     totBuy+=b;totPrev+=pb;totLess+=ls;totAdv+=ad;all+=f;
-    $("b-"+p).textContent=peso(b);
-    if($("td-"+p))$("td-"+p).textContent=peso(due);
-    $("f-"+p).textContent=peso(f);
     purchasersHtml+='<div class="p-'+p+'">'+esc(nm(day,p))+"<b>"+peso(f)+"</b></div>";
   });
 
-  var st='<div class="tot-box">Total Previous Balance<b>'+peso(totPrev)+"</b></div>"+
+  $("strip").innerHTML='<div class="tot-box">Total Previous Balance<b>'+peso(totPrev)+"</b></div>"+
          '<div class="tot-box">Total Purchases<b>'+peso(totBuy)+"</b></div>"+
          '<div class="tot-box">Total Less<b>'+peso(totLess)+"</b></div>"+
          '<div class="tot-box">Total Advance<b>'+peso(totAdv)+"</b></div>"+
          purchasersHtml+
          '<div class="all">Net Ending Balance<b>'+peso(all)+"</b></div>";
-  $("strip").innerHTML=st;
 
   var t="",sum=0;
   order.forEach(function(k){
@@ -854,11 +884,23 @@ function calc(){
     t+="<div><span>"+esc(k)+"</span><span>"+q[k].toLocaleString("en-PH")+"</span></div>";
   });
   $("qty").innerHTML=t?t+"<div><b>TOTAL</b><b>"+sum.toLocaleString("en-PH")+"</b></div>":"<div>No quantities recorded yet.</div>";
+}
 
+function calc(){
+  var d=cur();
+  ORDER.forEach(function(p){
+    var day=getDay(d),o=day.p[p];
+    o.items.forEach(function(it,i){
+      var c=$("t-"+p+"-"+i);
+      if(c)c.textContent=(num(it.qty)&&num(it.price))?peso(num(it.qty)*num(it.price)):"";
+    });
+    updatePurchaserCard(p,d);
+  });
+  updateSummaryStripAndQty(d);
   if(dashOpen)renderDashboard();
 }
 
-/* Purchaser Dashboard Computation & Rendering */
+/* ==================== PURCHASER DASHBOARD ==================== */
 function renderDashboard(){
   if(ORDER.indexOf(selectedPurchaser)===-1)selectedPurchaser=ORDER[0];
   var p=selectedPurchaser;
@@ -982,6 +1024,7 @@ function setDashMode(open){
   if(dashOpen)renderDashboard();
 }
 
+/* ==================== EVENT BINDINGS ==================== */
 $("purchaserViewBtn").addEventListener("click",function(){
   setPurchaserReadOnly(!purchaserReadOnly);
 });
@@ -1005,6 +1048,7 @@ $("dash").addEventListener("click",function(e){
     return;
   }
   if(e.target.closest("#printHistoryBtn")){
+    flushLocalSave();
     document.body.classList.add("dash-mode","print-history-mode");
     renderDashboard();
     fitPrint();
@@ -1042,30 +1086,45 @@ $("grid").addEventListener("focusout",function(e){
   if(purchaserReadOnly)return;
   var t=e.target;
   if(t.dataset&&t.dataset.f==="prev"){
-    setTimeout(function(){calc()},0);
+    setTimeout(function(){updatePurchaserCard(t.dataset.p,cur())},0);
   }
 });
 
+/* Lag-free input handler: targeted DOM updates without rebuilding #grid */
 $("grid").addEventListener("input",function(e){
-  if(purchaserReadOnly){
-    render();
-    return;
-  }
+  if(purchaserReadOnly)return;
   var t=e.target,d=cur(),day=getDay(d);
+
   if(t.dataset.name){
     day.names=day.names||{};
     day.names[t.dataset.name]=t.value;
     db.names[t.dataset.name]=t.value||db.names[t.dataset.name];
     save();
-    calc();
+    updateSummaryStripAndQty(d);
+    if(dashOpen)renderDashboard();
     return;
   }
+
   var p=t.dataset.p,f=t.dataset.f;
   if(!p)return;
+
   if(t.dataset.i!==undefined){
-    day.p[p].items[+t.dataset.i][f]=t.value;
-    if(f==="name")syncItemsForward(d,p);
-  }else if(f==="prev"){
+    var idx=+t.dataset.i;
+    day.p[p].items[idx][f]=t.value;
+    if(f==="name"){
+      syncItemsForward(d,p);
+      save();
+      updateSummaryStripAndQty(d);
+    }else{
+      save();
+      updatePurchaserCard(p,d,idx);
+      updateSummaryStripAndQty(d);
+    }
+    if(dashOpen)renderDashboard();
+    return;
+  }
+
+  if(f==="prev"){
     var clean=t.value.replace(/[₱,\s]/g,"");
     if(clean===""){
       delete day.p[p].prev;
@@ -1075,8 +1134,11 @@ $("grid").addEventListener("input",function(e){
   }else{
     day.p[p][f]=t.value;
   }
+
   save();
-  calc();
+  updatePurchaserCard(p,d);
+  updateSummaryStripAndQty(d);
+  if(dashOpen)renderDashboard();
 });
 
 $("grid").addEventListener("click",function(e){
@@ -1087,7 +1149,9 @@ $("grid").addEventListener("click",function(e){
   if(b.dataset.rst){
     delete day.p[b.dataset.rst].prev;
     save();
-    calc();
+    updatePurchaserCard(b.dataset.rst,d);
+    updateSummaryStripAndQty(d);
+    if(dashOpen)renderDashboard();
     note("Reset to auto carryover");
     return;
   }
@@ -1232,6 +1296,7 @@ function resetPrint(){
   document.body.classList.remove("print-history-mode");
 }
 $("print").addEventListener("click",function(){
+  flushLocalSave();
   document.body.classList.remove("print-history-mode");
   fitPrint();
   setTimeout(function(){
@@ -1240,6 +1305,7 @@ $("print").addEventListener("click",function(){
   },60);
 });
 window.addEventListener("beforeprint",function(){
+  flushLocalSave();
   if(dashOpen)document.body.classList.add("print-history-mode");
   fitPrint();
 });
@@ -1279,6 +1345,7 @@ $("send").addEventListener("click",function(){
 
 $("exp").addEventListener("click",function(){
   if(purchaserReadOnly)return;
+  flushLocalSave();
   var a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));
   a.download="baguio-ledger-"+cur()+".json";
@@ -1306,6 +1373,7 @@ $("file").addEventListener("change",function(e){
       if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED.names));
       if(typeof db.bal.judy!=="number")db.bal.judy=0;
       if(typeof db.bal.pataray!=="number")db.bal.pataray=0;
+      invalidateBalCache();
       save(true);
       render();
       note("Backup loaded & synced");
@@ -1317,6 +1385,7 @@ $("file").addEventListener("change",function(e){
   e.target.value="";
 });
 
+/* ==================== THEME TOGGLE ==================== */
 var root=document.documentElement;
 function setTheme(t){
   if(t)root.dataset.theme=t;
@@ -1335,6 +1404,7 @@ $("theme").addEventListener("click",toggleTheme);
 if($("authThemeBtn"))$("authThemeBtn").addEventListener("click",toggleTheme);
 setTheme(localStorage.getItem(THEME)||"");
 
+/* ==================== SUPABASE AUTH & INVITE CODE ==================== */
 $("togglePass").addEventListener("click",function(){
   var inp=$("authPass");
   var show=inp.type==="password";
@@ -1365,8 +1435,8 @@ function setAuthMode(mode){
 $("tabSignIn").addEventListener("click",function(){setAuthMode("signin")});
 $("tabSignUp").addEventListener("click",function(){setAuthMode("signup")});
 
-$("openPurchaserViewBtn").addEventListener("click",function(){
-  enterGuestPurchaserView();
+$("openGuestPurchaserBtn").addEventListener("click",function(){
+  enterApp(null,true);
 });
 
 $("authForm").addEventListener("submit",async function(e){
@@ -1411,7 +1481,7 @@ $("authForm").addEventListener("submit",async function(e){
       $("authInvite").value="";
       var signedUser=(signUpRes.data&&signUpRes.data.session&&signUpRes.data.session.user)||(signUpRes.data&&signUpRes.data.user);
       if(signUpRes.data&&signUpRes.data.session&&signedUser){
-        enterApp(signedUser);
+        enterApp(signedUser,false);
       }else{
         errBox.classList.add("auth-ok");
         errBox.textContent="Account created! Check your email to confirm (or disable 'Confirm email' in Supabase), then sign in.";
@@ -1423,7 +1493,7 @@ $("authForm").addEventListener("submit",async function(e){
       $("authPass").value="";
       var loggedUser=(res.data&&res.data.user)||(res.data&&res.data.session&&res.data.session.user);
       if(loggedUser){
-        enterApp(loggedUser);
+        enterApp(loggedUser,false);
       }
     }
   }catch(err){
@@ -1436,10 +1506,12 @@ $("authForm").addEventListener("submit",async function(e){
 });
 
 $("syncNowBtn").addEventListener("click",function(){
+  flushLocalSave();
   syncFromCloud();
 });
 
 $("signOutBtn").addEventListener("click",async function(){
+  flushLocalSave();
   if(guestPurchaserMode){
     showLoginScreen();
     return;
@@ -1452,44 +1524,38 @@ $("signOutBtn").addEventListener("click",async function(){
   showLoginScreen();
 });
 
-function initAuth(){
-  applyReadOnlyLock();
-  if(urlPurchaserParam){
-    enterGuestPurchaserView();
-    return;
-  }
+/* ==================== BOOTSTRAP ==================== */
+applyReadOnlyLock();
+
+if(urlForcePurchaser){
+  enterApp(null,true);
+}else{
   var sb=getSb();
   if(!sb){
-    $("authErr").textContent="Unable to connect to Supabase authentication. You can still use Open Purchaser View (Read-Only).";
-    return;
-  }
-  sb.auth.onAuthStateChange(function(event,session){
-    if(session&&session.user){
-      if(!currentUser||currentUser.id!==session.user.id){
-        enterApp(session.user);
+    $("authErr").textContent="Unable to connect to Supabase authentication. Please check internet connection.";
+  }else{
+    sb.auth.onAuthStateChange(function(event,session){
+      if(session&&session.user){
+        if(!currentUser||currentUser.id!==session.user.id){
+          enterApp(session.user,false);
+        }
+      }else if(event==="SIGNED_OUT"&&!guestPurchaserMode){
+        showLoginScreen();
       }
-    }else if(event==="SIGNED_OUT"&&!guestPurchaserMode){
+    });
+    sb.auth.getSession().then(function(res){
+      var session=res&&res.data&&res.data.session;
+      if(session&&session.user){
+        enterApp(session.user,false);
+      }else{
+        showLoginScreen();
+      }
+    }).catch(function(){
       showLoginScreen();
-    }
-  });
-  sb.auth.getSession().then(function(res){
-    var session=res&&res.data&&res.data.session;
-    if(session&&session.user){
-      enterApp(session.user);
-    }else{
-      showLoginScreen();
-    }
-  }).catch(function(){
-    showLoginScreen();
-  });
+    });
+  }
 }
-
-if(document.readyState==="loading"){
-  document.addEventListener("DOMContentLoaded",initAuth);
-}else{
-  initAuth();
-}
-})();
+});
 </script>
 </body>
 </html>
