@@ -33,7 +33,8 @@ input,select{width:100%;background:var(--card);border:1px solid var(--line);bord
 input:focus,select:focus{outline:2px solid var(--g);border-color:transparent}
 #store{font-size:1.25rem;font-weight:800;letter-spacing:.2px;text-transform:uppercase}
 .date{display:flex;gap:5px;align-items:end;flex-wrap:wrap}
-.date input{width:160px;font-weight:700}
+.date input{width:155px;font-weight:700}
+.date select{width:76px;font-weight:800}
 button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-weight:700;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 button:hover{border-color:var(--g)}
 button:disabled{opacity:.6;cursor:not-allowed}
@@ -170,6 +171,25 @@ body.dash-mode .ledger-view{display:none}
 .sync-pill.err{color:var(--red);background:#fee2e2;border-color:#ef4444}
 .user-tag{font-size:.82rem;font-weight:700;color:var(--mute);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .site-foot{margin-top:14px;text-align:right;font-size:.78rem;color:var(--mute);font-weight:600}
+
+/* Purchaser Access Code Modal & Locked View */
+.modal-bg{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-bg[hidden]{display:none!important}
+.modal-card{width:100%;max-width:480px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--g);border-radius:10px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.18);max-height:90vh;overflow-y:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.modal-head h2{margin:0;font-size:1.1rem;font-weight:800}
+.code-row{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.code-row label{margin:0;min-width:118px;font-size:.88rem;color:var(--ink)}
+.code-row input{font-family:monospace;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:6px 8px}
+.code-row button{padding:6px 9px;font-size:.78rem}
+.auth-code-box{margin-top:8px;padding:10px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}
+.auth-code-box[hidden]{display:none!important}
+.auth-code-row{display:flex;gap:6px;margin-top:6px}
+.auth-code-row input{font-family:monospace;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+body.single-purchaser .dash-tabs,
+body.single-purchaser #dashSelect,
+body.single-purchaser #backLedger{display:none!important}
+body.single-purchaser .grid{grid-template-columns:1fr!important;max-width:560px}
 </style>
 
 <style id="pcss" media="print">
@@ -200,18 +220,18 @@ body.dash-mode.print-history-mode .dtable{width:100%!important;border-collapse:c
 body.dash-mode.print-history-mode .dtable th,
 body.dash-mode.print-history-mode .dtable td,
 body.dash-mode.print-history-mode .dtable tfoot td{display:table-cell!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15!important;vertical-align:middle!important}
-body.dash-mode.print-history-mode .dtable th:nth-child(1),body.dash-mode.print-history-mode .dtable td:nth-child(1),body.dash-mode.print-history-mode .dtable tfoot td:nth-child(1){width:14%;text-align:left!important}
-body.dash-mode.print-history-mode .dtable th:nth-child(2),body.dash-mode.print-history-mode .dtable td:nth-child(2),body.dash-mode.print-history-mode .dtable tfoot td:nth-child(2){width:16.5%;text-align:right!important}
-body.dash-mode.print-history-mode .dtable th:nth-child(3),body.dash-mode.print-history-mode .dtable td:nth-child(3),body.dash-mode.print-history-mode .dtable tfoot td:nth-child(3){width:16%;text-align:right!important}
-body.dash-mode.print-history-mode .dtable th:nth-child(4),body.dash-mode.print-history-mode .dtable td:nth-child(4),body.dash-mode.print-history-mode .dtable tfoot td:nth-child(4){width:16.5%;text-align:right!important}
+body.dash-mode.print-history-mode .dtable th:nth-child(1),body.dash-mode.print-history-mode .dtable td:nth-child(1),body.dash-mode.print-history-mode .dtable tfoot td:nth-child(1){width:17%;text-align:left!important}
+body.dash-mode.print-history-mode .dtable th:nth-child(2),body.dash-mode.print-history-mode .dtable td:nth-child(2),body.dash-mode.print-history-mode .dtable tfoot td:nth-child(2){width:15.5%;text-align:right!important}
+body.dash-mode.print-history-mode .dtable th:nth-child(3),body.dash-mode.print-history-mode .dtable td:nth-child(3),body.dash-mode.print-history-mode .dtable tfoot td:nth-child(3){width:15.5%;text-align:right!important}
+body.dash-mode.print-history-mode .dtable th:nth-child(4),body.dash-mode.print-history-mode .dtable td:nth-child(4),body.dash-mode.print-history-mode .dtable tfoot td:nth-child(4){width:16%;text-align:right!important}
 body.dash-mode.print-history-mode .dtable th:nth-child(5),body.dash-mode.print-history-mode .dtable td:nth-child(5),body.dash-mode.print-history-mode .dtable tfoot td:nth-child(5){width:14%;text-align:right!important}
-body.dash-mode.print-history-mode .dtable th:nth-child(6),body.dash-mode.print-history-mode .dtable td:nth-child(6),body.dash-mode.print-history-mode .dtable tfoot td:nth-child(6){width:23%;text-align:right!important}
+body.dash-mode.print-history-mode .dtable th:nth-child(6),body.dash-mode.print-history-mode .dtable td:nth-child(6),body.dash-mode.print-history-mode .dtable tfoot td:nth-child(6){width:22%;text-align:right!important}
 body.dash-mode.print-history-mode .dtable th{font-size:7.2pt;font-weight:800;padding:3pt 3pt;background:#eef3f0!important;color:#000!important;border-bottom:.8pt solid #333!important}
 body.dash-mode.print-history-mode .dtable td{font-size:7.2pt;font-weight:600;padding:3pt 3pt;border-top:.5pt solid #888!important;color:#000!important}
 body.dash-mode.print-history-mode .dtable tr.cur-day td{background:var(--tint)!important;font-weight:800}
 body.dash-mode.print-history-mode .dtable tfoot td{font-size:7.4pt;font-weight:800;padding:3.5pt 3pt;background:#e6efe9!important;border-top:1.2pt solid #222!important;border-bottom:.8pt solid #222!important;color:#000!important}
 body.dash-mode.print-history-mode .date-link{display:inline!important;text-decoration:none;color:#000!important;font-weight:800;font-size:7.2pt}
-.date input{border:1pt solid #164e34;background:#eef5f1!important;padding:1.5pt 5pt;border-radius:3pt;font-size:10pt;font-weight:800;width:auto;text-align:center;color:#000!important}
+.date input,.date select{border:1pt solid #164e34;background:#eef5f1!important;padding:1.5pt 4pt;border-radius:3pt;font-size:9.5pt;font-weight:800;width:auto;text-align:center;color:#000!important}
 
 /* Symmetrical 4-column Summary Strip on Print */
 .strip{grid-template-columns:repeat(4,1fr);gap:3.5pt;margin-bottom:5pt;align-items:stretch}
@@ -305,6 +325,14 @@ if(!window.supabase){
     <button type="button" class="auth-ro-btn" id="openGuestPurchaserBtn">
       Open Purchaser View (Read-Only)
     </button>
+    <div class="auth-code-box" id="purchaserCodeBox" hidden>
+      <label for="purchaserCodeInp">Enter Purchaser Access Code</label>
+      <div class="auth-code-row">
+        <input id="purchaserCodeInp" type="text" autocomplete="off" placeholder="e.g. TERRY-1234">
+        <button type="button" class="pri" id="purchaserCodeGo">Enter</button>
+      </div>
+      <div class="auth-err" id="purchaserCodeErr" style="min-height:1em;margin-top:6px"></div>
+    </div>
 
     <div class="auth-foot">
       <span>Authorized Staff &amp; Family Only</span>
@@ -325,8 +353,15 @@ if(!window.supabase){
         <label for="date">Date</label>
         <input id="date" type="date">
       </div>
+      <div>
+        <label for="session">Session</label>
+        <select id="session" aria-label="Session">
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
       <button id="next" type="button" title="Next day">&#8250;</button>
-      <button id="carryBtn" class="edit-only" type="button" title="Sync previous day ending balances into today's Previous Balance">Copy Prev Balances</button>
+      <button id="carryBtn" class="edit-only" type="button" title="Sync previous day/session ending balances into today's Previous Balance">Copy Prev Balances</button>
     </div>
     <div class="hdr-actions">
       <span class="ro-badge" id="roBadge" title="Viewing mode only — editing is disabled">PURCHASER VIEW (READ-ONLY)</span>
@@ -334,8 +369,9 @@ if(!window.supabase){
         <span class="sync-pill" id="syncStatus">Ready</span>
         <button id="syncNowBtn" type="button" title="Refresh &amp; sync latest data from cloud">Sync Now</button>
         <span class="user-tag edit-only" id="userEmail"></span>
-        <button id="signOutBtn" class="staff-only" type="button">Sign Out</button>
+        <button id="signOutBtn" type="button">Sign Out</button>
       </div>
+      <button id="codesBtn" class="edit-only" type="button" title="Manage per-purchaser access codes">Access Codes</button>
       <button id="purchaserViewBtn" class="staff-only" type="button" title="Switch between Read-Only Purchaser View and Edit View">Purchaser View</button>
       <button id="dashBtn" type="button">Purchaser Dashboard</button>
       <button id="theme" type="button"></button>
@@ -364,6 +400,22 @@ if(!window.supabase){
   <section class="dash" id="dash"></section>
   <div class="site-foot">Baguio Debt Ledger &bull; ranz.dev</div>
 </main>
+
+<div class="modal-bg" id="codesModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Purchaser Access Codes</h2>
+      <button type="button" id="closeCodesBtn">&times;</button>
+    </div>
+    <p style="margin:0 0 10px;font-size:.86rem;color:var(--mute);font-weight:600">
+      Give each purchaser their unique code. When they enter it in Purchaser View, they will only see their own details and ledger history.
+    </p>
+    <div id="codesList"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+      <button type="button" id="saveCodesBtn" class="pri">Save &amp; Sync Codes</button>
+    </div>
+  </div>
+</div>
 
 <script>
 document.addEventListener("DOMContentLoaded",function(){
@@ -421,6 +473,41 @@ var dashOpen=false;
 var purchaserReadOnly=false;
 var guestPurchaserMode=false;
 var urlForcePurchaser=false;
+var lockedPurchaser=null;
+
+var DEFAULT_CODES={
+  terry:"TERRY-101",
+  dayong:"DAYONG-102",
+  mhar:"MHAR-103",
+  rhea:"RHEA-104",
+  ellaine:"ELLAINE-105",
+  judy:"JUDY-106",
+  pataray:"PATARAY-107"
+};
+
+function ensureCodes(){
+  if(!db.codes||typeof db.codes!=="object")db.codes={};
+  ORDER.forEach(function(k){
+    if(!db.codes[k]||!String(db.codes[k]).trim()){
+      db.codes[k]=DEFAULT_CODES[k]||k.toUpperCase()+"-100";
+    }
+  });
+}
+
+function visibleOrder(){
+  return (lockedPurchaser&&ORDER.indexOf(lockedPurchaser)!==-1)?[lockedPurchaser]:ORDER;
+}
+
+function findPurchaserByCode(code){
+  ensureCodes();
+  var clean=String(code||"").trim().toUpperCase();
+  if(!clean)return null;
+  for(var i=0;i<ORDER.length;i++){
+    var k=ORDER[i];
+    if(String(db.codes[k]||"").trim().toUpperCase()===clean)return k;
+  }
+  return null;
+}
 
 try{
   var qv=new URLSearchParams(window.location.search).get("view");
@@ -485,6 +572,19 @@ function note(t){
   note.t=setTimeout(function(){m.textContent=""},2800);
 }
 
+/* Chronological sort helper supporting YYYY-MM-DD, YYYY-MM-DD AM, and YYYY-MM-DD PM */
+function keySortVal(k){
+  var s=String(k||"").trim();
+  if(s.endsWith(" PM"))return s.slice(0,10)+"_2";
+  if(s.endsWith(" AM"))return s.slice(0,10)+"_1";
+  return s+"_0";
+}
+
+function compareKeys(a,b){
+  var va=keySortVal(a),vb=keySortVal(b);
+  return va<vb?-1:(va>vb?1:0);
+}
+
 function setSyncState(state,text){
   var el=$("syncStatus");
   if(!el)return;
@@ -497,6 +597,7 @@ function setSyncState(state,text){
 function applyReadOnlyLock(){
   document.body.classList.toggle("purchaser-readonly",purchaserReadOnly);
   document.body.classList.toggle("guest-purchaser",guestPurchaserMode);
+  document.body.classList.toggle("single-purchaser",!!lockedPurchaser);
 
   var btn=$("purchaserViewBtn");
   if(btn){
@@ -533,6 +634,7 @@ if(!db.bal||typeof db.bal!=="object")db.bal=JSON.parse(JSON.stringify(SEED.bal))
 if(!db.names||typeof db.names!=="object")db.names=JSON.parse(JSON.stringify(SEED.names));
 if(typeof db.bal.judy!=="number")db.bal.judy=0;
 if(typeof db.bal.pataray!=="number")db.bal.pataray=0;
+ensureCodes();
 
 function saveLocalNow(){
   clearTimeout(localSaveTimer);
@@ -622,7 +724,22 @@ function save(immediate){
   }
 }
 
-async function syncFromCloud(){
+function jumpToLastDate(){
+  var keys=Object.keys((db&&db.days)||{}).sort(compareKeys);
+  var last=keys.length?keys[keys.length-1]:START;
+  if(last.endsWith(" PM")){
+    $("date").value=last.slice(0,10);
+    if($("session"))$("session").value="PM";
+  }else if(last.endsWith(" AM")){
+    $("date").value=last.slice(0,10);
+    if($("session"))$("session").value="AM";
+  }else{
+    $("date").value=last;
+    if($("session"))$("session").value="AM";
+  }
+}
+
+async function syncFromCloud(jumpAfterSync){
   var sb=getSb();
   if(!sb){
     setSyncState("err","Offline / Local");
@@ -641,12 +758,15 @@ async function syncFromCloud(){
       if(typeof db.bal.pataray!=="number")db.bal.pataray=0;
       invalidateBalCache();
       saveLocalNow();
+      if(jumpAfterSync)jumpToLastDate();
       render();
       setSyncState("ok",guestPurchaserMode?"Live View":"Synced");
     }else{
       if(!db||!db.days)db=JSON.parse(JSON.stringify(SEED));
       invalidateBalCache();
       saveLocalNow();
+      if(jumpAfterSync)jumpToLastDate();
+      render();
       if(!purchaserReadOnly&&!guestPurchaserMode&&currentUser){
         await pushCloud();
       }else{
@@ -659,27 +779,38 @@ async function syncFromCloud(){
   }
 }
 
-function enterApp(user,isGuestPurchaser){
+function enterApp(user,isGuestPurchaser,purchaserKey){
   currentUser=user||null;
   guestPurchaserMode=!!isGuestPurchaser;
+  lockedPurchaser=purchaserKey||null;
+  if(lockedPurchaser){
+    selectedPurchaser=lockedPurchaser;
+  }
   if(guestPurchaserMode){
     purchaserReadOnly=true;
   }
   var displayName=guestPurchaserMode
-    ?"Purchaser (Read-Only)"
+    ?(lockedPurchaser?(nm(getDay(cur()),lockedPurchaser)+" (Read-Only)"):"Purchaser (Read-Only)")
     :((user&&user.user_metadata&&user.user_metadata.full_name)?user.user_metadata.full_name:((user&&user.email)||"Authorized User"));
   if($("userEmail"))$("userEmail").textContent=displayName;
   $("authErr").textContent="";
   $("authErr").classList.remove("auth-ok");
   $("authScreen").hidden=true;
   $("main").hidden=false;
+  jumpToLastDate();
+  if(lockedPurchaser){
+    setDashMode(true);
+  }
   render();
-  syncFromCloud();
+  syncFromCloud(true);
 }
 
 function showLoginScreen(){
   currentUser=null;
   guestPurchaserMode=false;
+  lockedPurchaser=null;
+  dashOpen=false;
+  document.body.classList.remove("dash-mode","single-purchaser","print-history-mode");
   clearTimeout(syncTimer);
   $("main").hidden=true;
   $("authScreen").hidden=false;
@@ -696,8 +827,9 @@ function blank(){
 }
 
 function cloneItemsFromPrev(d){
-  var prevDates=Object.keys(db.days).filter(function(k){return k<d}).sort();
-  var srcKey=prevDates.length?prevDates[prevDates.length-1]:(db.days[START]&&START<d?START:null);
+  var targetVal=keySortVal(d);
+  var prevDates=Object.keys(db.days).filter(function(k){return keySortVal(k)<targetVal}).sort(compareKeys);
+  var srcKey=prevDates.length?prevDates[prevDates.length-1]:(db.days[START]&&keySortVal(START)<targetVal?START:null);
   if(!srcKey||!db.days[srcKey])return blank();
   var srcDay=db.days[srcKey],p={};
   ORDER.forEach(function(k){
@@ -727,8 +859,9 @@ function getDay(d){
 function syncItemsForward(fromDate,purchaserKey){
   if(purchaserReadOnly)return;
   var srcItems=getDay(fromDate).p[purchaserKey].items;
-  Object.keys(db.days).sort().forEach(function(k){
-    if(k<=fromDate)return;
+  var fromVal=keySortVal(fromDate);
+  Object.keys(db.days).sort(compareKeys).forEach(function(k){
+    if(keySortVal(k)<=fromVal)return;
     var target=db.days[k].p&&db.days[k].p[purchaserKey];
     if(!target)return;
     var hasEntries=target.items.some(function(it){
@@ -752,17 +885,18 @@ function kgSum(day,p){
   return day.p[p].items.reduce(function(s,it){return s+num(it.qty)},0);
 }
 
-/* Memoized automatic carryover across prior dates k < d */
+/* Memoized automatic carryover across prior dates/sessions in chronological order */
 function autoBalBefore(p,d){
   if(!balCache)balCache={};
   var cacheKey=p+"|"+d;
   if(Object.prototype.hasOwnProperty.call(balCache,cacheKey))return balCache[cacheKey];
 
   var b=num(db.bal&&db.bal[p]);
-  var dates=Object.keys(db.days||{}).sort();
+  var dates=Object.keys(db.days||{}).sort(compareKeys);
+  var targetVal=keySortVal(d);
   for(var idx=0;idx<dates.length;idx++){
     var k=dates[idx];
-    if(k<d){
+    if(keySortVal(k)<targetVal){
       var kDay=getDay(k);
       var kObj=kDay.p[p];
       var prevVal=(kObj.prev!==undefined&&String(kObj.prev).trim()!=="")?num(kObj.prev):b;
@@ -789,19 +923,25 @@ function nm(day,p){
   return(day.names&&day.names[p])||db.names[p];
 }
 
-function cur(){return $("date").value||START}
+function curDateOnly(){return $("date").value||START}
+function curSession(){return ($("session")&&$("session").value)||"AM"}
+function cur(){
+  var d=curDateOnly(),s=curSession();
+  return s==="PM"?(d+" PM"):d;
+}
 
 function shift(n){
-  var a=cur().split("-").map(Number);
+  var a=curDateOnly().split("-").map(Number);
   var dt=new Date(Date.UTC(a[0],a[1]-1,a[2]+n));
   $("date").value=dt.toISOString().slice(0,10);
+  if($("session"))$("session").value="AM";
   render();
 }
 
 function render(){
   var d=cur(),day=getDay(d);
   $("store").value=db.store||"";
-  $("grid").innerHTML=ORDER.map(function(p){
+  $("grid").innerHTML=visibleOrder().map(function(p){
     var o=day.p[p];
     var rows=o.items.map(function(it,i){
       return '<tr><td><input data-p="'+p+'" data-i="'+i+'" data-f="name" value="'+esc(it.name)+'" aria-label="Item"></td>'+
@@ -856,7 +996,7 @@ function updatePurchaserCard(p,d,rowIdx){
 
 function updateSummaryStripAndQty(d){
   var day=getDay(d),all=0,totBuy=0,totPrev=0,totLess=0,totAdv=0,purchasersHtml="",q={},order=[];
-  ORDER.forEach(function(p){
+  visibleOrder().forEach(function(p){
     var o=day.p[p];
     o.items.forEach(function(it){
       var k=String(it.name).trim().toUpperCase();
@@ -888,7 +1028,7 @@ function updateSummaryStripAndQty(d){
 
 function calc(){
   var d=cur();
-  ORDER.forEach(function(p){
+  visibleOrder().forEach(function(p){
     var day=getDay(d),o=day.p[p];
     o.items.forEach(function(it,i){
       var c=$("t-"+p+"-"+i);
@@ -902,6 +1042,7 @@ function calc(){
 
 /* ==================== PURCHASER DASHBOARD ==================== */
 function renderDashboard(){
+  if(lockedPurchaser)selectedPurchaser=lockedPurchaser;
   if(ORDER.indexOf(selectedPurchaser)===-1)selectedPurchaser=ORDER[0];
   var p=selectedPurchaser;
   var curDate=cur()||START;
@@ -911,9 +1052,9 @@ function renderDashboard(){
   var allDates=Object.keys(db.days).map(function(k){
     var clean=String(k||"").trim();
     return clean||curDate;
-  }).filter(function(v,i,arr){return arr.indexOf(v)===i}).sort();
+  }).filter(function(v,i,arr){return arr.indexOf(v)===i}).sort(compareKeys);
   if(allDates.indexOf(curDate)===-1)allDates.push(curDate);
-  allDates.sort();
+  allDates.sort(compareKeys);
 
   var cumBuy=0,cumLess=0,cumAdv=0,cumKg=0,historyRows=[];
 
@@ -977,7 +1118,7 @@ function renderDashboard(){
     '<div class="dash-top p-'+p+'">'+
       '<div class="dash-title">'+
         '<h2>'+esc(pName)+' — Date-by-Date Ledger History</h2>'+
-        '<span class="dash-sub">Purchaser: '+esc(pName)+' &bull; '+historyRows.length+' Day(s) &bull; Current Balance: '+peso(latestDebt)+'</span>'+
+        '<span class="dash-sub">Purchaser: '+esc(pName)+' &bull; '+historyRows.length+' Entry/Entries &bull; Current Balance: '+peso(latestDebt)+'</span>'+
       '</div>'+
       '<div class="dash-pick">'+
         '<select id="dashSelect" aria-label="Select purchaser">'+optionsHtml+'</select>'+
@@ -995,11 +1136,11 @@ function renderDashboard(){
       '<div class="kpi debt hi"><span>Net Ending Balance ('+esc(latestDate)+')</span><b>'+peso(latestDebt)+'</b></div>'+
     '</div>'+
 
-    '<div class="dash-sec-title"><span>Selected Date Breakdown ('+esc(curDate)+')</span></div>'+
+    '<div class="dash-sec-title"><span>Selected Entry Breakdown ('+esc(curDate)+')</span></div>'+
     '<div class="dash-kpis p-'+p+'">'+
-      '<div class="kpi"><span>Purchase Today</span><b>'+peso(curBuy)+'</b></div>'+
+      '<div class="kpi"><span>Purchase</span><b>'+peso(curBuy)+'</b></div>'+
       '<div class="kpi"><span>Previous Balance</span><b>'+peso(curPrev)+'</b></div>'+
-      '<div class="kpi"><span>Advance &amp; Less Today</span><b>'+peso(curAdv+curLess)+'</b><span class="dash-sub">Adv: '+peso(curAdv)+' &bull; Less: '+peso(curLess)+'</span></div>'+
+      '<div class="kpi"><span>Advance &amp; Less</span><b>'+peso(curAdv+curLess)+'</b><span class="dash-sub">Adv: '+peso(curAdv)+' &bull; Less: '+peso(curLess)+'</span></div>'+
       '<div class="kpi debt hi"><span>Ending Balance ('+esc(curDate)+')</span><b>'+peso(curFin)+'</b></div>'+
     '</div>'+
 
@@ -1042,7 +1183,17 @@ $("dash").addEventListener("click",function(e){
   }
   var jump=e.target.closest("[data-jump]");
   if(jump){
-    $("date").value=jump.dataset.jump;
+    var jd=jump.dataset.jump;
+    if(jd.endsWith(" PM")){
+      $("date").value=jd.slice(0,10);
+      if($("session"))$("session").value="PM";
+    }else if(jd.endsWith(" AM")){
+      $("date").value=jd.slice(0,10);
+      if($("session"))$("session").value="AM";
+    }else{
+      $("date").value=jd;
+      if($("session"))$("session").value="AM";
+    }
     setDashMode(false);
     render();
     return;
@@ -1259,6 +1410,7 @@ $("store").addEventListener("input",function(e){
 
 $("date").value=START;
 $("date").addEventListener("change",render);
+if($("session"))$("session").addEventListener("change",render);
 $("prev").addEventListener("click",function(){shift(-1)});
 $("next").addEventListener("click",function(){shift(1)});
 
@@ -1270,7 +1422,7 @@ $("carryBtn").addEventListener("click",function(){
   });
   save();
   calc();
-  note("Synced previous day ending balances");
+  note("Synced previous ending balances");
 });
 
 /* Single-page 8.5in x 13in Portrait Print Fit */
@@ -1348,7 +1500,7 @@ $("exp").addEventListener("click",function(){
   flushLocalSave();
   var a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));
-  a.download="baguio-ledger-"+cur()+".json";
+  a.download="baguio-ledger-"+curDateOnly()+".json";
   a.click();
 });
 
@@ -1375,6 +1527,7 @@ $("file").addEventListener("change",function(e){
       if(typeof db.bal.pataray!=="number")db.bal.pataray=0;
       invalidateBalCache();
       save(true);
+      jumpToLastDate();
       render();
       note("Backup loaded & synced");
     }catch(x){
@@ -1436,8 +1589,101 @@ $("tabSignIn").addEventListener("click",function(){setAuthMode("signin")});
 $("tabSignUp").addEventListener("click",function(){setAuthMode("signup")});
 
 $("openGuestPurchaserBtn").addEventListener("click",function(){
-  enterApp(null,true);
+  var box=$("purchaserCodeBox");
+  box.hidden=!box.hidden;
+  if(!box.hidden){
+    $("purchaserCodeErr").textContent="";
+    $("purchaserCodeInp").focus();
+  }
 });
+
+$("purchaserCodeGo").addEventListener("click",function(){
+  var inp=$("purchaserCodeInp").value;
+  var err=$("purchaserCodeErr");
+  var match=findPurchaserByCode(inp);
+  if(!match){
+    err.textContent="Invalid access code. Please ask the store admin for your code.";
+    return;
+  }
+  err.textContent="";
+  $("purchaserCodeInp").value="";
+  $("purchaserCodeBox").hidden=true;
+  enterApp(null,true,match);
+});
+
+$("purchaserCodeInp").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){
+    e.preventDefault();
+    $("purchaserCodeGo").click();
+  }
+});
+
+/* Admin Access Codes Modal */
+function renderCodesModal(){
+  ensureCodes();
+  var day=getDay(cur());
+  $("codesList").innerHTML=ORDER.map(function(k){
+    var label=nm(day,k);
+    var val=String(db.codes[k]||"").toUpperCase();
+    return '<div class="code-row">'+
+      '<label for="code-'+k+'">'+esc(label)+'</label>'+
+      '<input id="code-'+k+'" data-code-key="'+k+'" value="'+esc(val)+'">'+
+      '<button type="button" data-gen-code="'+k+'" title="Generate random code">New</button>'+
+      '<button type="button" data-copy-code="'+k+'" title="Copy code">Copy</button>'+
+    '</div>';
+  }).join("");
+}
+
+if($("codesBtn")){
+  $("codesBtn").addEventListener("click",function(){
+    if(purchaserReadOnly)return;
+    renderCodesModal();
+    $("codesModal").hidden=false;
+  });
+}
+if($("closeCodesBtn")){
+  $("closeCodesBtn").addEventListener("click",function(){
+    $("codesModal").hidden=true;
+  });
+}
+if($("codesList")){
+  $("codesList").addEventListener("click",function(e){
+    var gen=e.target.closest("[data-gen-code]");
+    if(gen){
+      var k=gen.dataset.genCode;
+      var rand=Math.floor(1000+Math.random()*9000);
+      var inp=$("code-"+k);
+      if(inp)inp.value=k.toUpperCase()+"-"+rand;
+      return;
+    }
+    var cp=e.target.closest("[data-copy-code]");
+    if(cp){
+      var ck=cp.dataset.copyCode;
+      var val=($("code-"+ck)&&$("code-"+ck).value)||"";
+      var ta=document.createElement("textarea");
+      ta.value=val;
+      document.body.appendChild(ta);
+      ta.select();
+      try{document.execCommand("copy");note("Code copied: "+val)}catch(err){}
+      document.body.removeChild(ta);
+    }
+  });
+}
+if($("saveCodesBtn")){
+  $("saveCodesBtn").addEventListener("click",function(){
+    ensureCodes();
+    ORDER.forEach(function(k){
+      var inp=$("code-"+k);
+      if(inp){
+        var clean=inp.value.trim().toUpperCase();
+        db.codes[k]=clean||DEFAULT_CODES[k];
+      }
+    });
+    save(true);
+    $("codesModal").hidden=true;
+    note("Purchaser access codes saved & synced");
+  });
+}
 
 $("authForm").addEventListener("submit",async function(e){
   e.preventDefault();
@@ -1507,7 +1753,7 @@ $("authForm").addEventListener("submit",async function(e){
 
 $("syncNowBtn").addEventListener("click",function(){
   flushLocalSave();
-  syncFromCloud();
+  syncFromCloud(false);
 });
 
 $("signOutBtn").addEventListener("click",async function(){
