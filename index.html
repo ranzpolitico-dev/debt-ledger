@@ -1237,6 +1237,86 @@ $("grid").addEventListener("click",function(e){
   }
 });
 
+/* Excel-like Keyboard Arrow & Enter Navigation */
+$("grid").addEventListener("keydown",function(e){
+  if(purchaserReadOnly)return;
+  var t=e.target;
+  if(t.tagName!=="INPUT")return;
+  var key=e.key;
+  if(key!=="ArrowUp"&&key!=="ArrowDown"&&key!=="ArrowLeft"&&key!=="ArrowRight"&&key!=="Enter")return;
+  var sec=t.closest(".card");
+  if(!sec)return;
+  var p=sec.querySelector("input.ttl").dataset.name;
+  var f=t.dataset.f;
+  var isTableRow=t.dataset.i!==undefined;
+  var idx=isTableRow?+t.dataset.i:-1;
+  var rows=sec.querySelectorAll("tbody tr");
+  var cols=["name","qty","price"];
+
+  function focusTarget(el){
+    if(el){
+      e.preventDefault();
+      el.focus();
+      if(el.select)el.select();
+    }
+  }
+
+  if(key==="ArrowLeft"||key==="ArrowRight"){
+    if(!isTableRow)return;
+    var cIdx=cols.indexOf(f);
+    if(cIdx===-1)return;
+    if(f==="name"){
+      var selStart=t.selectionStart,selEnd=t.selectionEnd,len=t.value.length;
+      if(selStart!==selEnd)return;
+      if(key==="ArrowLeft"&&selStart>0)return;
+      if(key==="ArrowRight"&&selEnd<len)return;
+    }
+    var nextCol=cIdx+(key==="ArrowRight"?1:-1);
+    if(nextCol>=0&&nextCol<cols.length){
+      focusTarget(rows[idx].querySelector('input[data-f="'+cols[nextCol]+'"]'));
+    }
+    return;
+  }
+
+  if(key==="ArrowUp"||key==="ArrowDown"||key==="Enter"){
+    var dir=(key==="ArrowUp")?-1:1;
+    if(t.dataset.name){
+      if(dir===1&&rows.length>0)focusTarget(rows[0].querySelector('input[data-f="name"]'));
+      return;
+    }
+    if(isTableRow){
+      var nextRow=idx+dir;
+      if(nextRow>=0&&nextRow<rows.length){
+        focusTarget(rows[nextRow].querySelector('input[data-f="'+f+'"]'));
+      }else if(nextRow<0){
+        focusTarget(sec.querySelector("input.ttl"));
+      }else{
+        focusTarget($("o-"+p));
+      }
+      return;
+    }
+    if(f==="prev"){
+      if(dir===-1&&rows.length>0)focusTarget(rows[rows.length-1].querySelector('input[data-f="price"]'));
+      else if(dir===1)focusTarget($("l-"+p));
+      return;
+    }
+    if(f==="less"){
+      if(dir===-1)focusTarget($("o-"+p));
+      else if(dir===1)focusTarget($("a-"+p));
+      return;
+    }
+    if(f==="adv"){
+      if(dir===-1)focusTarget($("l-"+p));
+      else if(dir===1)focusTarget($("n-"+p));
+      return;
+    }
+    if(f==="note"){
+      if(dir===-1)focusTarget($("a-"+p));
+      return;
+    }
+  }
+});
+
 $("store").addEventListener("input",function(e){
   if(purchaserReadOnly){e.target.value=db.store||"";return}
   db.store=e.target.value;save();
